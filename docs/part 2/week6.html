@@ -780,24 +780,24 @@ y_{i} = \beta_{1} + \beta_{2} x_{i} + u_{i}, \qquad u_{i} \overset{i.i.d.}{\sim}
 \tilde{y}_{i} = \beta_{1}\tilde{x}_{i,1} + \beta_{2}\tilde{x}_{i,2} + \tilde{u}_{i},
 \tag{5}\]</span></span> with <span class="math inline">\(\tilde{u}_{i} \overset{i.i.d.}{\sim} N(0,\sigma^{2})\)</span>. Note that this newly obtained model (<a href="#eq-simplinhomo" class="quarto-xref">5</a>) now satifies all the assumption and thus least squares is again the best linear unbiased estimator. We call least squares applied to (<a href="#eq-simplinhomo" class="quarto-xref">5</a>) <strong>weighted least squares</strong>, because our objective is to minimize <span class="math display">\[
 \begin{aligned}
-&amp;\sum_{i=1} \left( \tilde{y}_{i} - \beta_{1}\tilde{x}_{i,1} + \beta_{2}\tilde{x}_{i,2}  \right)^{2} \\
-= &amp;\sum_{i=1} \left( \frac{y_{i}}{\sqrt{f(x_{i})}} - \beta_{1}\frac{1}{\sqrt{f(x_{i})}} + \beta_{2} \frac{x_{i}}{\sqrt{f(x_{i})}}  \right)^{2} \\
-= &amp;\sum_{i=1} \frac{1}{f(x_{i})} (y_{i} - \beta_{1} - \beta_{2}x_{i})^{2},
+&amp;\sum_{i=1}^{n} \left( \tilde{y}_{i} - \beta_{1}\tilde{x}_{i,1} + \beta_{2}\tilde{x}_{i,2}  \right)^{2} \\
+= &amp;\sum_{i=1}^{n} \left( \frac{y_{i}}{\sqrt{f(x_{i})}} - \beta_{1}\frac{1}{\sqrt{f(x_{i})}} + \beta_{2} \frac{x_{i}}{\sqrt{f(x_{i})}}  \right)^{2} \\
+= &amp;\sum_{i=1}^{n} \frac{1}{f(x_{i})} (y_{i} - \beta_{1} - \beta_{2}x_{i})^{2},
 \end{aligned}
 \]</span> i.e., <em>a weighted sum of squared deviations</em>, with larger weight <span class="math inline">\(1/f(x_{i}) = \sigma^{2}/\Var(u_{i} | x_{i})\)</span> for observations with smaller <span class="math inline">\(\Var(u_{i}|x_{i})\)</span>. Make sure you convince yourself that this is indeed the desirable situation (!).</p>
-<p>This is not the end of the story yet. Unfortunately, when we have heteroskedasticity we do not have an unknown <span class="math inline">\(\sigma^{2}\)</span> and a <em>known</em> <span class="math inline">\(f(x_{i})\)</span>. The introduction of weight least-squares so far, shows what we could do in one of the best case scenarios. However, we can use these insights to formulate a <strong>feasible</strong> weighted least-squares estimator. Let us make the less strict assumption that <span class="math inline">\(f\)</span> is unknown, but that we know its functional form, e.g.&nbsp;<span class="math inline">\(f(x_{i}) = \alpha_{1} + \alpha_{2}x_{i}\)</span>, where <span class="math inline">\(\alpha_{1}\)</span> and <span class="math inline">\(\alpha_{2}\)</span> are unknown. Note that we could them proceed as follows:</p>
+<p>This is not the end of the story yet. Unfortunately, when we have heteroskedasticity we do not have an unknown <span class="math inline">\(\sigma^{2}\)</span> and a <em>known</em> <span class="math inline">\(f(x_{i})\)</span>. The introduction of weight least-squares so far, shows what we could do in one of the best case scenarios. However, we can use these insights to formulate a <strong>feasible</strong> weighted least-squares estimator. Let us make the less strict assumption that <span class="math inline">\(f\)</span> is unknown, but that we know its functional form, e.g.&nbsp;<span class="math inline">\(f(x_{i}) = \alpha_{1} + \alpha_{2}x_{i}\)</span>, where <span class="math inline">\(\alpha_{1}\)</span> and <span class="math inline">\(\alpha_{2}\)</span> are unknown. Note that we could then proceed as follows:</p>
 <ol type="1">
 <li><p>Perform least squares on <span class="math inline">\(y_{i} = \beta_{1} + \beta_{2}x_{i} + u_{i}\)</span> and obtain the residuals <span class="math inline">\(e_{i}\)</span>.</p></li>
-<li><p>Use <span class="math inline">\(e_{i}^{2}\)</span> to estimate the variance <span class="math inline">\(\sigma^{2}_{i} = \Var(u_{i} | x_{i})\)</span>. For example, we can use least squares on the Breusch-Pagan test regression model <span class="math display">\[
+<li><p>Use <span class="math inline">\(e_{i}^{2}\)</span> to estimate the variance <span class="math inline">\(\sigma^{2}_{i} = \Var(u_{i} | x_{i})\)</span>. We can use least squares to estimate the Breusch-Pagan test regression model <span class="math display">\[
 e_{i}^{2} = \alpha_{1} + \alpha_{2}x_{i} + \varepsilon_{i}, \qquad (i = 1, \ldots, n),
-\]</span> and estimate <span class="math display">\[
+\]</span> and based on this, compute the estimate <span class="math display">\[
 \hat{\sigma}^{2}_{i} = \hat{\alpha}_{1} + \hat{\alpha}_{2} x_{i},
 \]</span> where we should check <span class="math inline">\(\hat{\sigma}_{i}^{2} &gt; 0\)</span> for all <span class="math inline">\(i = 1, \ldots, n\)</span>.</p></li>
 <li><p>We can perform weighted least-squares estimation to minimize <span class="math display">\[
 \sum_{i=1}^{n} \frac{1}{\hat{\sigma}_{i}^{2}} (y_{i} - \beta_{1} - \beta_{2}x_{i})^{2}.
 \]</span></p></li>
 </ol>
-<p>Thus, we require multiple steps with the goal to get an estimator that becomes closer to the best linear unbiased estimator. Note that we write ‘closer to’, because we still rely on an assumption here (a known functional form). If we completely misspecify the form of heteroskedasticity, these steps might not bring us closer. In practice, one can try out various forms of heteroskedasticity using the Breusch-Pagan test and choose the specification that fits best.</p>
+<p>Thus, we require multiple steps with the goal to get an estimator that becomes closer to the best linear unbiased estimator. Note that we write ‘closer to’, because we still rely on an assumption here: a known functional form. If we completely misspecify the form of heteroskedasticity, these steps might not bring us closer. In practice, one can try out various forms of heteroskedasticity using the Breusch-Pagan test and choose the specification that fits best.</p>
 </section>
 <section id="comparing-the-procedures" class="level3">
 <h3 class="anchored" data-anchor-id="comparing-the-procedures">Comparing the procedures</h3>
@@ -818,14 +818,14 @@ e_{i}^{2} = \alpha_{1} + \alpha_{2}x_{i} + \varepsilon_{i}, \qquad (i = 1, \ldot
 <section id="prediction-intervals" class="level2">
 <h2 class="anchored" data-anchor-id="prediction-intervals">Prediction intervals</h2>
 <p>We have now covered heteroskedasticity in detail, but another assumption that is often violated is normality. Let us consider the example of prediction intervals to see how an empirical researcher should proceed when such assumptions do not hold. For large <span class="math inline">\(n\)</span>, a prediction interval based on the simple linear regression model can be represented as <span id="eq-pred"><span class="math display">\[
-[\hat{E}(y_{i} | x_{i} = x) + c_{\alpha/2} \times \sqrt{\Var(u_{i})}, \quad \hat{E}(y_{i} | x_{i} = x) + c_{1-\alpha/2} \times \sqrt{\Var(u_{i})}],
-\tag{6}\]</span></span> where <span class="math inline">\(\hat{E}(y_{i} | x_{i} = x) = \hat{\beta}_{1} + \hat{\beta}_{2}x\)</span> (for some chosen value <span class="math inline">\(x\)</span>) and <span class="math inline">\(c_{\alpha/2}\)</span>, <span class="math inline">\(c_{1-\alpha/2}\)</span> are the critical values. Using our test procedures from last week, we can test for normality and homoskedasticity. How should we proceed if we reject normality? Note that the assumption of normality is only important here for the critical values. We could obtain more accurate critical values by</p>
+\left[\hat{E}(y_{i} | x_{i} = x) + c_{\alpha/2} \times \sqrt{\Var(u_{i})}, \quad \hat{E}(y_{i} | x_{i} = x) + c_{1-\alpha/2} \times \sqrt{\Var(u_{i})} \right],
+\tag{6}\]</span></span> where <span class="math inline">\(\hat{E}(y_{i} | x_{i} = x) = \hat{\beta}_{1} + \hat{\beta}_{2}x\)</span> for some chosen value of <span class="math inline">\(x\)</span>, and <span class="math inline">\(c_{\alpha/2}\)</span>, <span class="math inline">\(c_{1-\alpha/2}\)</span> are the critical values. Using our test procedures from last week, we can test for normality and homoskedasticity. How should we proceed if we reject normality? Note that the assumption of normality is only important here for the critical values. We could obtain more accurate critical values by</p>
 <ul>
 <li>Estimating a (known) non-normal distribution for the standardized residuals and compute the respective percentiles.</li>
 <li>Using the empirical distribution of the standardized residuals and compute the empirical <span class="math inline">\(\alpha/2\)</span> and <span class="math inline">\(1-\alpha/2\)</span> percentiles.</li>
 </ul>
 <p>Note that you need to have an idea about the shape of the distribution to choose another non-normal distribution in the first case, while you simple order the standardized residuals in the second case. For both, you end up taking the appropriate percentiles. If we choose <span class="math inline">\(\alpha = 0.05\)</span>, you take the <span class="math inline">\(2.5\%\)</span> and <span class="math inline">\(97.5\%\)</span> percentiles.</p>
-<p>What should we do if these is heteroskedasticity? This situation we have seen multiple times now. Note that in (<a href="#eq-pred" class="quarto-xref">6</a>), we should replace <span class="math inline">\(\Var(u_{i})\)</span> by <span class="math inline">\(\Var(u_{i} | x_{i})\)</span>. An estimator for this conditional variance can once again be obtained using the Breusch-Pagan test. What the effects will be on a prediction interval, will be covered in the weekly exercises.</p>
+<p>What should we do if these is heteroskedasticity? This situation we have seen multiple times now. Note that in (<a href="#eq-pred" class="quarto-xref">6</a>), we should replace <span class="math inline">\(\Var(u_{i})\)</span> by <span class="math inline">\(\Var(u_{i} | x_{i})\)</span>. An estimator for this conditional variance can once again be obtained using the Breusch-Pagan test. How this affects the width of a prediction interval, will be covered in the weekly exercises.</p>
 
 
 </section>

@@ -39,14 +39,14 @@ In Step 1, none of the assumptions is used. In Step 2, we need Assumption 2.1 - 
 
 For consistency, we need $\mbox{plim}(X'u/n) = 0$, which follows from Proposition 5.1. That is:
 
-1. We require $E(X'u/n) \to 0$, which follows from
+1. We require $E(X'u/n) \xrightarrow{p} 0$, which follows from
 $$
 E(X'u/n) = (1/n)X'E(u) = 0,
 $$
 which reveals that Assumption 2.3 is needed.
-2. We also require $\Var(X'u/n) \to 0$, which follows from:
+2. We also require $\Var(X'u/n) \xrightarrow{p} 0$, which follows from:
 $$
-\Var(X'u/n) = (1/n^{2})X'(\sigma^{2}I_{n})X = \frac{\sigma^{2}}{n} \cdot \frac{X'X}{n} \to 0 \times Q = 0,
+\Var(X'u/n) = (1/n^{2})X'(\sigma^{2}I_{n})X = \frac{\sigma^{2}}{n} \cdot \frac{X'X}{n} \xrightarrow{p} 0 \times Q = 0,
 $$
 which shows that Assumption 2.2, 2.3 and 2.5 are needed.
 
@@ -245,7 +245,7 @@ $$
 Note that a $VIF$ of one means that $R_{j}^{2} = 0$, indicating zero correlation between $x_{j}$ and the other predictors. Therefore, there is no inflation in variance. For a VIF larger than $10$, we have obtained a value of $R_{j}^{2}$ of at least $0.9$, which is a strong sign of multicollinearity. In such a case, it is definitely worth investigating what is going on. It means that the variance of the estimated regression coefficient is at least $10$ times larger than it would be if the predictors were completely uncorrelated. It means that the standard errors are at least $\sqrt{10} \approx 3.2$ times as large, which typically shrinks test statistics towards zero - making it increasingly difficult to reject the null hypothesis. 
 
 ## Final considerations
-In practice, it is a very difficult task to decide between a set of models. One might perform best in terms of fit, while the other does better in terms of the assumptions. However, some assumptions are more important than others, and therefore you must keep in mind why you want to use a linear regression model. For example, causal analysis requires careful treatment of the assumptions, while this is less the case for prediction purposes. However, for prediction, you want to be careful that you do not *overfit* on your data set. It might be that you cover so much of the variation in the dependent variable (for this one specific data set), that the model does not generalize well to data that is has not yet seen. These are all considerations that have to be taken into account.
+In practice, it is a very difficult task to decide between a set of models. One might perform best in terms of fit, while the other does better in terms of the assumptions. However, some assumptions are more important than others, and therefore you must keep in mind why you want to use a linear regression model. For example, causal analysis requires careful treatment of the assumptions, while this is less the case for prediction purposes. However, for prediction, you want to be careful that you do not *overfit* on your data set. It might be that you cover so much of the variation in the dependent variable (for this one specific data set), that the model does not generalize well to data that it has not yet seen. These are all considerations that have to be taken into account.
 
 We only covered a handful of measures and tests to assess the reliability of our model. Note that you might have seen measures in other courses that are still applicable. For example, QQ-plots might be very useful to get a visual picture of the residuals' distribution. From this course, you can assess models based on measures of fit, using hypothesis tests (such as the partial $F$-test), compare models based on criteria (such as the adjusted $R^{2}$), and test models diagnostically (using e.g. the BP and JB tests). This is a solid basis for econometric modelling and to learn other, possibly more difficult methods in the future.
 

@@ -820,11 +820,11 @@ window.Quarto = {
 <p>In Step 1, none of the assumptions is used. In Step 2, we need Assumption 2.1 - 2.3: (i) from 2.3, we know that <span class="math inline">\(\Var(u) = \sigma^{2}I_{n}\)</span>, and (ii) because of 2.1-2.2, we have that <span class="math inline">\(\Var(y) = \Var(X\beta + u) = \Var(u)\)</span>. In Step 3, we once again used linearity of the model (2.1), <span class="math inline">\(X\)</span> is nonrandom (2.2) and the population mean of <span class="math inline">\(u\)</span> equals zero. If we were to assume that <span class="math inline">\(X\)</span> is random and we adjust the assumptions accordingly, we would draw the same conclusion. As formalized in Proposition 2.2 and 2.3 of Section 2.10 of the book, we require Assumptions 2.1-2.3.</p>
 <p>For consistency, we need <span class="math inline">\(\mbox{plim}(X'u/n) = 0\)</span>, which follows from Proposition 5.1. That is:</p>
 <ol type="1">
-<li>We require <span class="math inline">\(E(X'u/n) \to 0\)</span>, which follows from <span class="math display">\[
+<li>We require <span class="math inline">\(E(X'u/n) \xrightarrow{p} 0\)</span>, which follows from <span class="math display">\[
 E(X'u/n) = (1/n)X'E(u) = 0,
 \]</span> which reveals that Assumption 2.3 is needed.</li>
-<li>We also require <span class="math inline">\(\Var(X'u/n) \to 0\)</span>, which follows from: <span class="math display">\[
-\Var(X'u/n) = (1/n^{2})X'(\sigma^{2}I_{n})X = \frac{\sigma^{2}}{n} \cdot \frac{X'X}{n} \to 0 \times Q = 0,
+<li>We also require <span class="math inline">\(\Var(X'u/n) \xrightarrow{p} 0\)</span>, which follows from: <span class="math display">\[
+\Var(X'u/n) = (1/n^{2})X'(\sigma^{2}I_{n})X = \frac{\sigma^{2}}{n} \cdot \frac{X'X}{n} \xrightarrow{p} 0 \times Q = 0,
 \]</span> which shows that Assumption 2.2, 2.3 and 2.5 are needed.</li>
 </ol>
 </div>
@@ -1067,7 +1067,7 @@ SS = \frac{\frac{1}{n-1} \sum_{i=1}^{n} (z_{i} - \overline{z})^{3}}{s_{z}^{3}}, 
 </section>
 <section id="final-considerations" class="level2">
 <h2 class="anchored" data-anchor-id="final-considerations">Final considerations</h2>
-<p>In practice, it is a very difficult task to decide between a set of models. One might perform best in terms of fit, while the other does better in terms of the assumptions. However, some assumptions are more important than others, and therefore you must keep in mind why you want to use a linear regression model. For example, causal analysis requires careful treatment of the assumptions, while this is less the case for prediction purposes. However, for prediction, you want to be careful that you do not <em>overfit</em> on your data set. It might be that you cover so much of the variation in the dependent variable (for this one specific data set), that the model does not generalize well to data that is has not yet seen. These are all considerations that have to be taken into account.</p>
+<p>In practice, it is a very difficult task to decide between a set of models. One might perform best in terms of fit, while the other does better in terms of the assumptions. However, some assumptions are more important than others, and therefore you must keep in mind why you want to use a linear regression model. For example, causal analysis requires careful treatment of the assumptions, while this is less the case for prediction purposes. However, for prediction, you want to be careful that you do not <em>overfit</em> on your data set. It might be that you cover so much of the variation in the dependent variable (for this one specific data set), that the model does not generalize well to data that it has not yet seen. These are all considerations that have to be taken into account.</p>
 <p>We only covered a handful of measures and tests to assess the reliability of our model. Note that you might have seen measures in other courses that are still applicable. For example, QQ-plots might be very useful to get a visual picture of the residuals’ distribution. From this course, you can assess models based on measures of fit, using hypothesis tests (such as the partial <span class="math inline">\(F\)</span>-test), compare models based on criteria (such as the adjusted <span class="math inline">\(R^{2}\)</span>), and test models diagnostically (using e.g.&nbsp;the BP and JB tests). This is a solid basis for econometric modelling and to learn other, possibly more difficult methods in the future.</p>
 
 

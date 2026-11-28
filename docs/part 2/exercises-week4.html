@@ -734,6 +734,7 @@ window.Quarto = {
   <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4">Exercise 4</a></li>
   <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5">Exercise 5</a></li>
   <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6">Exercise 6</a></li>
+  <li><a href="#exercise-7" id="toc-exercise-7" class="nav-link" data-scroll-target="#exercise-7">Exercise 7</a></li>
   </ul>
 </nav>
     </div>
@@ -1156,6 +1157,39 @@ s^{2} - \sigma^{2} = \sigma^{2}\overline{w}_{n-k} - \sigma^{2} = \sigma^{2} \lef
 \sigma^{2} \sqrt{n}(\overline{w}_{n} - 1) \xrightarrow{d} N(0,2\sigma^{4}).
 \]</span></p></li>
 </ol>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-7" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-7">Exercise 7</h2>
+<p>The Lindeberg-Lévy central limit theorem can be presented in different ways. Let <span class="math inline">\(x_{1}, \ldots, x_{n}\)</span> be a sequence of independent and identically distributed (i.i.d.) random variables with finite mean <span class="math inline">\(\mu_{x}\)</span> and finite variance <span class="math inline">\(\sigma^{2}_{x}\)</span>. For <span class="math inline">\(\overline{x}_{n} = \frac{1}{n}\sum_{i=1}^{n} x_{i}\)</span>, we can express the central limit theorem as <span class="math display">\[
+\sqrt{n}\left(\frac{\overline{x}_{n} - \mu_{x}}{\sigma_{x}}\right) \xrightarrow{d} N(0,1).
+\]</span></p>
+<p>Show that this expression is equivalent to <span class="math display">\[
+\frac{1}{\sqrt{n}}\sum_{i=1}^{n} \left(\frac{x_{i} - \mu_{x}}{\sigma_{x}} \right) \xrightarrow{d} N(0,1).
+\]</span></p>
+<div class="callout callout-style-default callout-caution callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Note that <span class="math display">\[
+\begin{aligned}
+\sqrt{n}\left(\frac{\overline{x}_{n} - \mu_{x}}{\sigma_{x}}\right) &amp;= \sqrt{n}\left(\frac{\frac{1}{n}\sum_{i=1}^{n} x_{i} - \mu_{x}}{\sigma_{x}}
+\right) \\
+&amp;= \sqrt{n}\left(\frac{\frac{1}{n}\sum_{i=1}^{n} (x_{i} - \mu_{x})}{\sigma_{x}} \right) \\
+&amp;= \frac{\sqrt{n}}{n}\sum_{i=1}^{n} \left(\frac{x_{i} - \mu_{x}}{\sigma_{x}} \right) \\
+&amp;= \frac{1}{\sqrt{n}}\sum_{i=1}^{n} \left(\frac{x_{i} - \mu_{x}}{\sigma_{x}} \right),
+\end{aligned}
+\]</span> which is exactly what we wanted to show.</p>
 </div>
 </div>
 </div>

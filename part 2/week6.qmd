@@ -60,22 +60,22 @@ $$ {#eq-simplinhomo}
 with $\tilde{u}_{i} \overset{i.i.d.}{\sim} N(0,\sigma^{2})$. Note that this newly obtained model (@eq-simplinhomo) now satifies all the assumption and thus least squares is again the best linear unbiased estimator. We call least squares applied to (@eq-simplinhomo) **weighted least squares**, because our objective is to minimize
 $$
 \begin{aligned}
-&\sum_{i=1} \left( \tilde{y}_{i} - \beta_{1}\tilde{x}_{i,1} + \beta_{2}\tilde{x}_{i,2}  \right)^{2} \\
-= &\sum_{i=1} \left( \frac{y_{i}}{\sqrt{f(x_{i})}} - \beta_{1}\frac{1}{\sqrt{f(x_{i})}} + \beta_{2} \frac{x_{i}}{\sqrt{f(x_{i})}}  \right)^{2} \\
-= &\sum_{i=1} \frac{1}{f(x_{i})} (y_{i} - \beta_{1} - \beta_{2}x_{i})^{2},
+&\sum_{i=1}^{n} \left( \tilde{y}_{i} - \beta_{1}\tilde{x}_{i,1} + \beta_{2}\tilde{x}_{i,2}  \right)^{2} \\
+= &\sum_{i=1}^{n} \left( \frac{y_{i}}{\sqrt{f(x_{i})}} - \beta_{1}\frac{1}{\sqrt{f(x_{i})}} + \beta_{2} \frac{x_{i}}{\sqrt{f(x_{i})}}  \right)^{2} \\
+= &\sum_{i=1}^{n} \frac{1}{f(x_{i})} (y_{i} - \beta_{1} - \beta_{2}x_{i})^{2},
 \end{aligned}
 $$
 i.e., *a weighted sum of squared deviations*, with larger weight $1/f(x_{i}) = \sigma^{2}/\Var(u_{i} | x_{i})$ for observations with smaller $\Var(u_{i}|x_{i})$. Make sure you convince yourself that this is indeed the desirable situation (!).
 
-This is not the end of the story yet. Unfortunately, when we have heteroskedasticity we do not have an unknown $\sigma^{2}$ and a *known* $f(x_{i})$. The introduction of weight least-squares so far, shows what we could do in one of the best case scenarios. However, we can use these insights to formulate a **feasible** weighted least-squares estimator. Let us make the less strict assumption that $f$ is unknown, but that we know its functional form, e.g. $f(x_{i}) = \alpha_{1} + \alpha_{2}x_{i}$, where $\alpha_{1}$ and $\alpha_{2}$ are unknown. Note that we could them proceed as follows:
+This is not the end of the story yet. Unfortunately, when we have heteroskedasticity we do not have an unknown $\sigma^{2}$ and a *known* $f(x_{i})$. The introduction of weight least-squares so far, shows what we could do in one of the best case scenarios. However, we can use these insights to formulate a **feasible** weighted least-squares estimator. Let us make the less strict assumption that $f$ is unknown, but that we know its functional form, e.g. $f(x_{i}) = \alpha_{1} + \alpha_{2}x_{i}$, where $\alpha_{1}$ and $\alpha_{2}$ are unknown. Note that we could then proceed as follows:
 
 1. Perform least squares on $y_{i} = \beta_{1} + \beta_{2}x_{i} + u_{i}$ and obtain the residuals $e_{i}$.
 
-2. Use $e_{i}^{2}$ to estimate the variance $\sigma^{2}_{i} = \Var(u_{i} | x_{i})$. For example, we can use least squares on the Breusch-Pagan test regression model
+2. Use $e_{i}^{2}$ to estimate the variance $\sigma^{2}_{i} = \Var(u_{i} | x_{i})$. We can use least squares to estimate the Breusch-Pagan test regression model
 $$
 e_{i}^{2} = \alpha_{1} + \alpha_{2}x_{i} + \varepsilon_{i}, \qquad (i = 1, \ldots, n),
 $$
-and estimate
+and based on this, compute the estimate
 $$
 \hat{\sigma}^{2}_{i} = \hat{\alpha}_{1} + \hat{\alpha}_{2} x_{i},
 $$
@@ -86,7 +86,7 @@ $$
 \sum_{i=1}^{n} \frac{1}{\hat{\sigma}_{i}^{2}} (y_{i} - \beta_{1} - \beta_{2}x_{i})^{2}.
 $$
 
-Thus, we require multiple steps with the goal to get an estimator that becomes closer to the best linear unbiased estimator. Note that we write 'closer to', because we still rely on an assumption here (a known functional form). If we completely misspecify the form of heteroskedasticity, these steps might not bring us closer. In practice, one can try out various forms of heteroskedasticity using the Breusch-Pagan test and choose the specification that fits best.
+Thus, we require multiple steps with the goal to get an estimator that becomes closer to the best linear unbiased estimator. Note that we write 'closer to', because we still rely on an assumption here: a known functional form. If we completely misspecify the form of heteroskedasticity, these steps might not bring us closer. In practice, one can try out various forms of heteroskedasticity using the Breusch-Pagan test and choose the specification that fits best.
 
 ### Comparing the procedures
 A choice between the heteroskedasticity-robust standard errors and weighted least squares requires weighing the advantages and disadvantages of each:
@@ -104,13 +104,13 @@ However, it is also important to note:
 ## Prediction intervals
 We have now covered heteroskedasticity in detail, but another assumption that is often violated is normality. Let us consider the example of prediction intervals to see how an empirical researcher should proceed when such assumptions do not hold. For large $n$, a prediction interval based on the simple linear regression model can be represented as
 $$
-[\hat{E}(y_{i} | x_{i} = x) + c_{\alpha/2} \times \sqrt{\Var(u_{i})}, \quad \hat{E}(y_{i} | x_{i} = x) + c_{1-\alpha/2} \times \sqrt{\Var(u_{i})}],
+\left[\hat{E}(y_{i} | x_{i} = x) + c_{\alpha/2} \times \sqrt{\Var(u_{i})}, \quad \hat{E}(y_{i} | x_{i} = x) + c_{1-\alpha/2} \times \sqrt{\Var(u_{i})} \right],
 $$ {#eq-pred}
-where $\hat{E}(y_{i} | x_{i} = x) = \hat{\beta}_{1} + \hat{\beta}_{2}x$ (for some chosen value $x$) and $c_{\alpha/2}$, $c_{1-\alpha/2}$ are the critical values. Using our test procedures from last week, we can test for normality and homoskedasticity. How should we proceed if we reject normality? Note that the assumption of normality is only important here for the critical values. We could obtain more accurate critical values by
+where $\hat{E}(y_{i} | x_{i} = x) = \hat{\beta}_{1} + \hat{\beta}_{2}x$ for some chosen value of $x$, and $c_{\alpha/2}$, $c_{1-\alpha/2}$ are the critical values. Using our test procedures from last week, we can test for normality and homoskedasticity. How should we proceed if we reject normality? Note that the assumption of normality is only important here for the critical values. We could obtain more accurate critical values by
 
 - Estimating a (known) non-normal distribution for the standardized residuals and compute the respective percentiles.
 - Using the empirical distribution of the standardized residuals and compute the empirical $\alpha/2$ and $1-\alpha/2$ percentiles.
 
 Note that you need to have an idea about the shape of the distribution to choose another non-normal distribution in the first case, while you simple order the standardized residuals in the second case. For both, you end up taking the appropriate percentiles. If we choose $\alpha = 0.05$, you take the $2.5\%$ and $97.5\%$ percentiles.
 
-What should we do if these is heteroskedasticity? This situation we have seen multiple times now. Note that in (@eq-pred), we should replace $\Var(u_{i})$ by $\Var(u_{i} | x_{i})$. An estimator for this conditional variance can once again be obtained using the Breusch-Pagan test. What the effects will be on a prediction interval, will be covered in the weekly exercises.
+What should we do if these is heteroskedasticity? This situation we have seen multiple times now. Note that in (@eq-pred), we should replace $\Var(u_{i})$ by $\Var(u_{i} | x_{i})$. An estimator for this conditional variance can once again be obtained using the Breusch-Pagan test. How this affects the width of a prediction interval, will be covered in the weekly exercises.

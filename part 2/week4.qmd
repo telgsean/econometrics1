@@ -17,7 +17,7 @@ copyright: "Sean Telg, 2026. All Rights Reserved"
 Last week, we have shown consistency of the LS and ML estimators of $\beta$ and $\sigma^{2}$. Whereas convergence to the true value is an insightful result, it does not directly help us in conducting inference. Considering a rescaled version of our estimator, more precisely $\sqrt{n}(\hat{\beta} - \beta)$, proves to be more useful in that respect. We will show that the rescaled version **converges in distribution** and exactly this result can be used to perform **inference in the large-sample framework**. Note that the results in the book are still based on the underlying assumption that the error term is normal. We will see that this heavily simplifies the proof. However, the usefulness of this result is rather limited. Therefore, the website will focus on showing **asymptotic normality** in the more complicated setting that $X$ is nonrandom and $u$ is not (necessarily) normally distributed.
 
 ## Root-$n$ consistency
-The final section of week 3, i.e. Section 5.11, discussed the concept of stochastic boundedness. It introduced the 'small-oh' and 'big-Oh' notation, which is particularly useful for this week's material. Last week, we showed that
+The final section of week 3, i.e. Section 5.11, discusses the concept of stochastic boundedness. It introduces the 'small-oh' and 'big-Oh' notation, which is particularly useful for this week's material. Last week, we showed that
 $$
 \begin{aligned}
 \hat{\beta} &= \beta + (X'X)^{-1}X'u \\
@@ -25,7 +25,21 @@ $$
             &= \beta + o_{p}(1),
 \end{aligned}
 $$
-because $(X'X/n)^{-1} \to Q$ (a finite and positive definite matrix) by Assumption 2.5, $X'u \to 0$ by application of Proposition 5.1, and thus $(X'X/n)^{-1}(X'u/n) \xrightarrow{p} 0$ by Slutsky's theorem. The last equation $\hat{\beta} = \beta + o_{p}(1)$ only tells us that the estimator $\hat{\beta}$ is consistent for the true value $\beta$, but it says nothing about the speed (or equivalently, rate) of convergence. The statement
+because $Q_{n} = (X'X/n)^{-1} \to Q^{-1}$ (a finite and positive definite matrix) by Assumption 2.5, $X'u/n \xrightarrow{p} 0$ by application of Proposition 5.1, and thus $(X'X/n)^{-1}(X'u/n) \xrightarrow{p} Q^{-1} \cdot 0 = 0$ by Slutsky's theorem.
+
+::: {.callout-note title="Short reminder" collapse="true"}
+
+To show that $X'u/n \xrightarrow{p} 0$, we need to check the two conditions spelled out in Proposition 5.1.
+
+1. $E(X'u/n) = 1/n X'E(u) = 0$.
+2. $\Var(X'u/n) = (1/n^{2})X'\Var(u)X = \frac{\sigma^{2}}{n} \cdot \frac{X'X}{n} \xrightarrow{p} 0 \cdot Q = 0$.
+
+Now, Proposition 5.1 says that $X'u/n \xrightarrow{p} 0$.
+
+:::
+
+
+The last equation $\hat{\beta} = \beta + o_{p}(1)$ only tells us that the estimator $\hat{\beta}$ is consistent for the true value $\beta$, but it says nothing about the speed (or equivalently, rate) of convergence. The statement
 $$
 \hat{\beta} = \beta + O_{p}(n^{-1/2})
 $$
@@ -40,7 +54,7 @@ You might wonder why this is important. Note that the distribution of $\hat{\bet
 ::: {.callout-note title="A simple example" collapse="true"}
 Let's consider the sample mean $\overline{x}_{n}$ based on a sample $x_{1}, \ldots, x_{n}$ with mean $\mu_{x}$ and variance $\sigma^{2}_{x}$. We assume that $x_{1}, \ldots, x_{n}$ follow a finite-variance distribution, but not necessarily the normal distribution.
 
-To perform inference, we need to make use of the **asymptotic distribution**. Using the central limit theorem (CLT), we know that
+To perform inference, we need to make use of the **asymptotic distribution**. Using the Lindeberg-Lévy central limit theorem (CLT), we know that
 $$
 \sqrt{n}(\overline{x}_{n} - \mu_{x}) \xrightarrow{d} N(0,\sigma^{2}_{x}).
 $$
@@ -62,12 +76,18 @@ In addition to the theorems that we highlighted last week, we need one more powe
 
 Let $x_{1}, \ldots, x_{n}$ be a sequence of independent and identically distributed (i.i.d.) random variables with finite mean $\mu_{x}$ and finite variance $\sigma^{2}_{x}$. For $\overline{x}_{n} = \frac{1}{n}\sum_{i=1}^{n} x_{i}$, we have
 $$
-\sqrt{n}\frac{\overline{x}_{n} - \mu_{x}}{\sigma_{x}} \xrightarrow{d} N(0,1),
+\sqrt{n}\left(\frac{\overline{x}_{n} - \mu_{x}}{\sigma_{x}}\right) \xrightarrow{d} N(0,1),
 $$
 or equivalently,
 $$
 \sqrt{n}(\overline{x}_{n} - \mu_{x}) \xrightarrow{d} N(0,\sigma^{2}_{x}).
 $$
+
+The book presents the central limit theorem in a slightly different way. It writes 
+$$
+\frac{1}{\sqrt{n}}\sum_{i=1}^{n} \left(\frac{x_{i} - \mu_{x}}{\sigma_{x}} \right) \xrightarrow{d} N(0,1).
+$$
+It can easily be verified that both expressions are the same (see Exercise 7 of this week).
 
 :::
 
@@ -101,7 +121,7 @@ $$
 $$
 similarly to last week. Let us now focus on the quantity of interest: 
 $$
-\sqrt{n} (\hat{beta}_2 - \beta_2)
+\sqrt{n} (\hat{\beta}_2 - \beta_2)
 = \frac{ \frac{1}{\sqrt{n}} \sum_{i=1}^{n} (x_i - \overline{x}_{n} )u_i }{
 \frac{1}{n} \sum_{i=1}^{n} (x_i - \overline{x}_{n} )^{2} },
 $$

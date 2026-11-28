@@ -752,20 +752,42 @@ window.Quarto = {
 </section>
 <section id="root-n-consistency" class="level2">
 <h2 class="anchored" data-anchor-id="root-n-consistency">Root-<span class="math inline">\(n\)</span> consistency</h2>
-<p>The final section of week 3, i.e.&nbsp;Section 5.11, discussed the concept of stochastic boundedness. It introduced the ‘small-oh’ and ‘big-Oh’ notation, which is particularly useful for this week’s material. Last week, we showed that <span class="math display">\[
+<p>The final section of week 3, i.e.&nbsp;Section 5.11, discusses the concept of stochastic boundedness. It introduces the ‘small-oh’ and ‘big-Oh’ notation, which is particularly useful for this week’s material. Last week, we showed that <span class="math display">\[
 \begin{aligned}
 \hat{\beta} &amp;= \beta + (X'X)^{-1}X'u \\
             &amp;= \beta + (X'X/n)^{-1}(X'u/n) \\
             &amp;= \beta + o_{p}(1),
 \end{aligned}
-\]</span> because <span class="math inline">\((X'X/n)^{-1} \to Q\)</span> (a finite and positive definite matrix) by Assumption 2.5, <span class="math inline">\(X'u \to 0\)</span> by application of Proposition 5.1, and thus <span class="math inline">\((X'X/n)^{-1}(X'u/n) \xrightarrow{p} 0\)</span> by Slutsky’s theorem. The last equation <span class="math inline">\(\hat{\beta} = \beta + o_{p}(1)\)</span> only tells us that the estimator <span class="math inline">\(\hat{\beta}\)</span> is consistent for the true value <span class="math inline">\(\beta\)</span>, but it says nothing about the speed (or equivalently, rate) of convergence. The statement <span class="math display">\[
+\]</span> because <span class="math inline">\(Q_{n} = (X'X/n)^{-1} \to Q^{-1}\)</span> (a finite and positive definite matrix) by Assumption 2.5, <span class="math inline">\(X'u/n \xrightarrow{p} 0\)</span> by application of Proposition 5.1, and thus <span class="math inline">\((X'X/n)^{-1}(X'u/n) \xrightarrow{p} Q^{-1} \cdot 0 = 0\)</span> by Slutsky’s theorem.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Short reminder">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Short reminder
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>To show that <span class="math inline">\(X'u/n \xrightarrow{p} 0\)</span>, we need to check the two conditions spelled out in Proposition 5.1.</p>
+<ol type="1">
+<li><span class="math inline">\(E(X'u/n) = 1/n X'E(u) = 0\)</span>.</li>
+<li><span class="math inline">\(\Var(X'u/n) = (1/n^{2})X'\Var(u)X = \frac{\sigma^{2}}{n} \cdot \frac{X'X}{n} \xrightarrow{p} 0 \cdot Q = 0\)</span>.</li>
+</ol>
+<p>Now, Proposition 5.1 says that <span class="math inline">\(X'u/n \xrightarrow{p} 0\)</span>.</p>
+</div>
+</div>
+</div>
+<p>The last equation <span class="math inline">\(\hat{\beta} = \beta + o_{p}(1)\)</span> only tells us that the estimator <span class="math inline">\(\hat{\beta}\)</span> is consistent for the true value <span class="math inline">\(\beta\)</span>, but it says nothing about the speed (or equivalently, rate) of convergence. The statement <span class="math display">\[
 \hat{\beta} = \beta + O_{p}(n^{-1/2})
 \]</span> is more informative, because it means that <span class="math display">\[
 \hat{\beta} = \beta + n^{-1/2}z_{n} \quad \iff \quad \sqrt{n}(\hat{\beta} - \beta) = z_{n},
 \]</span> where <span class="math inline">\(z_{n}\)</span> is stochastically bounded. We call these estimators <strong>root-<span class="math inline">\(n\)</span> consistent</strong>.</p>
 <p>You might wonder why this is important. Note that the distribution of <span class="math inline">\(\hat{\beta}\)</span> implies a distribution for <span class="math inline">\(z_{n}\)</span>. Whereas the limiting distribution of <span class="math inline">\(\hat{\beta}\)</span> is degenerate (i.e., with mean <span class="math inline">\(\beta\)</span> and variance <span class="math inline">\(0\)</span>), the limiting distribution of <span class="math inline">\(\sqrt{n}(\hat{\beta} - \beta)\)</span> is instead nondegenerate (i.e., with nonzero and finite variance). This result can be used as an <em>approximation</em> of the (finite-sample) distribution of <span class="math inline">\(\hat{\beta}\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="A simple example">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -774,10 +796,10 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Let’s consider the sample mean <span class="math inline">\(\overline{x}_{n}\)</span> based on a sample <span class="math inline">\(x_{1}, \ldots, x_{n}\)</span> with mean <span class="math inline">\(\mu_{x}\)</span> and variance <span class="math inline">\(\sigma^{2}_{x}\)</span>. We assume that <span class="math inline">\(x_{1}, \ldots, x_{n}\)</span> follow a finite-variance distribution, but not necessarily the normal distribution.</p>
-<p>To perform inference, we need to make use of the <strong>asymptotic distribution</strong>. Using the central limit theorem (CLT), we know that <span class="math display">\[
+<p>To perform inference, we need to make use of the <strong>asymptotic distribution</strong>. Using the Lindeberg-Lévy central limit theorem (CLT), we know that <span class="math display">\[
 \sqrt{n}(\overline{x}_{n} - \mu_{x}) \xrightarrow{d} N(0,\sigma^{2}_{x}).
 \]</span> This result can be used as an approximation to perform hypothesis testing. For large <span class="math inline">\(n\)</span>, we can say <span class="math display">\[
 \overline{x}_{n} \approx N(\mu_{x}, \sigma_{x}^{2}/n),
@@ -789,7 +811,7 @@ z_{n} = \frac{\overline{x}_{n} - \mu_{x,0}}{\sigma_{x}/\sqrt{n}} \approx N(0,1)
 </div>
 <p>In addition to the theorems that we highlighted last week, we need one more powerful result (which you already know) this week. As the simple example reveals, it is the <strong>central limit theorem</strong>.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Central limit theorem">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -798,13 +820,16 @@ z_{n} = \frac{\overline{x}_{n} - \mu_{x,0}}{\sigma_{x}/\sqrt{n}} \approx N(0,1)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(x_{1}, \ldots, x_{n}\)</span> be a sequence of independent and identically distributed (i.i.d.) random variables with finite mean <span class="math inline">\(\mu_{x}\)</span> and finite variance <span class="math inline">\(\sigma^{2}_{x}\)</span>. For <span class="math inline">\(\overline{x}_{n} = \frac{1}{n}\sum_{i=1}^{n} x_{i}\)</span>, we have <span class="math display">\[
-\sqrt{n}\frac{\overline{x}_{n} - \mu_{x}}{\sigma_{x}} \xrightarrow{d} N(0,1),
+\sqrt{n}\left(\frac{\overline{x}_{n} - \mu_{x}}{\sigma_{x}}\right) \xrightarrow{d} N(0,1),
 \]</span> or equivalently, <span class="math display">\[
 \sqrt{n}(\overline{x}_{n} - \mu_{x}) \xrightarrow{d} N(0,\sigma^{2}_{x}).
 \]</span></p>
+<p>The book presents the central limit theorem in a slightly different way. It writes <span class="math display">\[
+\frac{1}{\sqrt{n}}\sum_{i=1}^{n} \left(\frac{x_{i} - \mu_{x}}{\sigma_{x}} \right) \xrightarrow{d} N(0,1).
+\]</span> It can easily be verified that both expressions are the same (see Exercise 7 of this week).</p>
 </div>
 </div>
 </div>
@@ -839,7 +864,7 @@ y_{i} = \beta_{1} + \beta_{2}x_{i} + u_{i},
 &amp;= \beta_2 + \frac{\frac{1}{n} \sum_{i=1}^{n} (x_i - \overline{x}_{n} ) u_i }{\frac{1}{n} \sum_{i=1}^{n} (x_i - \overline{x}_{n} )^{2} },
 \end{aligned}
 \]</span> similarly to last week. Let us now focus on the quantity of interest: <span class="math display">\[
-\sqrt{n} (\hat{beta}_2 - \beta_2)
+\sqrt{n} (\hat{\beta}_2 - \beta_2)
 = \frac{ \frac{1}{\sqrt{n}} \sum_{i=1}^{n} (x_i - \overline{x}_{n} )u_i }{
 \frac{1}{n} \sum_{i=1}^{n} (x_i - \overline{x}_{n} )^{2} },
 \]</span> where we adapted the scaling of the term in the numerator. For the denominator, we know <span class="math display">\[
