@@ -243,6 +243,35 @@ window.MathJax = {
 
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -659,8 +688,17 @@ window.MathJax = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link active" data-scroll-target="#exercise-1">Exercise 1</a></li>
+  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2">Exercise 2</a></li>
+  <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3">Exercise 3</a></li>
+  <li><a href="#remaining-exercises" id="toc-remaining-exercises" class="nav-link" data-scroll-target="#remaining-exercises">Remaining exercises</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -691,8 +729,256 @@ window.MathJax = {
 </header>
 
 
+<section id="exercise-1" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-1">Exercise 1</h2>
+<p>Consider the multiple linear regression model <span class="math display">\[
+y = X\beta + u.
+\]</span> Suppose <span class="math inline">\(X\)</span> is random and all assumptions hold except for homoskedasticity. In case of heteroskedasticity, we no longer have <span class="math inline">\(\Var(u | X) = \sigma^{2}I_{n}\)</span> but instead we write <span class="math inline">\(\Var(u | X) = \Omega\)</span>.</p>
+<ol type="a">
+<li><p>Write out the <span class="math inline">\(\Omega\)</span> matrix explicitly. Can we not write it as <span class="math inline">\(\Var(u | X) = I_{n}\sigma^{2}\)</span>, where <span class="math inline">\(\sigma_{2}\)</span> is a vector?</p></li>
+<li><p>In last week’s material, we have considered the Breusch-Pagan test for the simple linear regression model. Explain how you would extend the test to the multiple linear regression model.</p></li>
+<li><p>How would you test for normality?</p></li>
+<li><p>Imagine sample size <span class="math inline">\(n\)</span> is relatively small. Why should you be cautious with the test for normality?</p></li>
+</ol>
+<div class="callout callout-style-default callout-caution callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Note that <span class="math display">\[
+\Omega =
+\begin{pmatrix}
+\sigma_{1}^{2} &amp; 0 &amp; \ldots &amp; 0 \\
+0 &amp; \sigma_{2}^{2} &amp; \ldots &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; \ldots &amp; \sigma_{n}^{2}
+\end{pmatrix}.
+\]</span> This matrix cannot be written in the form <span class="math inline">\(I_{n}\sigma^{2}\)</span> for <span class="math inline">\(\sigma^{2} = (\sigma_{1}^{2}, \ldots, \sigma_{n}^{2})'\)</span>. The resulting object is not a matrix, but a vector.</p></li>
+<li><p>Let <span class="math inline">\(v = (e_{1}^{2}, \ldots, e_{n}^{2})'\)</span>. Note that we could write the Breusch Pagan test regression as <span class="math display">\[
+v = X\alpha + \varepsilon,
+\]</span> and then perform an <span class="math inline">\(F\)</span>-test instead of a <span class="math inline">\(t\)</span>-test. That is, we test the null that all <span class="math inline">\(alpha\)</span>, except the intercept, equal zero versus the alternative that at least one of the <span class="math inline">\(\alpha\)</span> (except the intercept) are different from zero. From the regression output it can be seen which of the variables in <span class="math inline">\(X\)</span> contribute most to explaining the variation in <span class="math inline">\(v\)</span>. (In fact, we could also have another matrix than <span class="math inline">\(X\)</span>, e.g.&nbsp;<span class="math inline">\(Z\)</span>, which also contains other functions of the variables in <span class="math inline">\(X\)</span>.)</p></li>
+<li><p>If there is heteroskedasticity, note that we can save <span class="math inline">\(\hat{\sigma}_{i} = \sqrt{\hat{\alpha}_{1} + \hat{\alpha}_{2}x_{i, 2} + \hat{\alpha}_{k} x_{i,k}}\)</span>. Provided <span class="math inline">\(\hat{\sigma} &gt; 0\)</span> for all <span class="math inline">\(i\)</span>, we can form the standardized residuals <span class="math inline">\(e_{i}/\hat{\sigma}_{i}\)</span> for all <span class="math inline">\(i\)</span>, and perform the Jarque-Bera test on them.</p></li>
+<li><p>Note that the Jarque-Bera test is <span class="math inline">\(\chi^{2}(2)\)</span> asymptotically and thus it is only a good approximation whenever the sample size is relatively large.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-2">Exercise 2</h2>
+<p>Suppose we have the simple linear regression model <span class="math display">\[
+y_{i} = \beta_{1} + \beta_{2}x_{i} + u_{i},
+\]</span> where <span class="math inline">\(\Var(u_{i}|x_{i}) = \sigma^{2}x_{i}^{2}\)</span> where <span class="math inline">\(x_{i} &gt; 0\)</span> for all <span class="math inline">\(i\)</span>. Derive the transformed model with homoskedastic errors that is suitable for weighted least squares. What can you say about the intercept and slope coefficient for this model?</p>
+<div class="callout callout-style-default callout-caution callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>What is <span class="math inline">\(\sqrt{f(x_{i})}\)</span> in this case?</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-3">Exercise 3</h2>
+<p>You are given cross-sectional data from a housing market study. The data set includes information on housing prices <span class="math inline">\(P_i\)</span> (in thousands of dollars) and house sizes <span class="math inline">\(S_i\)</span> (in square feet) and the goal is to determine their relationship. You estimate the simple linear regression model <span class="math display">\[
+P_i = \beta_1 + \beta_2 S_i + u_i,  \qquad (i = 1, 2, \ldots, n),  
+\]</span> by least squares and obtain the results in <a href="#tbl-estimationresults" class="quarto-xref">Table&nbsp;1</a>.</p>
+<div id="tbl-estimationresults" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estimationresults-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Estimation results for <em>Housing Prices</em>.
+</figcaption>
+<div aria-describedby="tbl-estimationresults-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 19%">
+<col style="width: 18%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="5"><strong>Dependent variable:</strong> <em>Housing Prices</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>Estimate</td>
+<td>Standard Error</td>
+<td><span class="math inline">\(t\)</span>-statistic</td>
+<td><span class="math inline">\(95\%\)</span> confidence interval</td>
+</tr>
+<tr class="even">
+<td>(Intercept)</td>
+<td>50.20</td>
+<td>8.15</td>
+<td>6.16</td>
+<td><span class="math inline">\(\ldots\)</span></td>
+</tr>
+<tr class="odd">
+<td>Size</td>
+<td>0.45</td>
+<td>0.05</td>
+<td>9.00</td>
+<td><span class="math inline">\(\ldots\)</span></td>
+</tr>
+<tr class="even">
+<td colspan="5">Residual standard error: 15.00 on 98 degrees of freedom</td>
+</tr>
+<tr class="odd">
+<td colspan="5"><span class="math inline">\(R^{2} = 0.65\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Moreover, you are given the following table of critical values for the <span class="math inline">\(t\)</span>-distribution:</p>
+<div id="tbl-critval" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-critval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Critical values of the <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(\nu\)</span> degrees of freedom.
+</figcaption>
+<div aria-describedby="tbl-critval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(\nu\)</span></th>
+<th style="text-align: center;">97.5% percentile</th>
+<th style="text-align: center;"><span class="math inline">\(\nu\)</span></th>
+<th style="text-align: center;">97.5% percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">2.23</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">1.98</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">2.09</td>
+<td style="text-align: center;">250</td>
+<td style="text-align: center;">1.97</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">2.04</td>
+<td style="text-align: center;">500</td>
+<td style="text-align: center;">1.96</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">2.02</td>
+<td style="text-align: center;">1,000</td>
+<td style="text-align: center;">1.96</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">2.01</td>
+<td style="text-align: center;"><span class="math inline">\(\infty\)</span></td>
+<td style="text-align: center;">1.96</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ol type="a">
+<li>Answer the following questions about <a href="#tbl-estimationresults" class="quarto-xref">Table&nbsp;1</a>. In case you require critical values, choose the best option from <a href="#tbl-critval" class="quarto-xref">Table&nbsp;2</a>.</li>
+</ol>
+<ul>
+<li>Test <span class="math inline">\(H_{0}: \beta_{2} = 0.5\)</span> against the alternative <span class="math inline">\(H_{1}: \beta_{2} \neq 0.5\)</span>.</li>
+<li>Interpret the estimated value of the intercept. Does it have a meaningful interpretation?</li>
+<li>Compute the two missing <span class="math inline">\(95\%\)</span> confidence intervals in <a href="#tbl-estimationresults" class="quarto-xref">Table&nbsp;1</a>.</li>
+</ul>
+<p>From your Econometrics class, you remember that it is important to test the assumptions underlying the linear regression model and the least-squares estimation method. You run the following regressions but forget to write down what they are for.</p>
+<p><span id="eq-funcwrong"><span class="math display">\[
+\text{fitted } e_{i} = \underset{(3.209)}{3.553 \times 10^{-16}} - \underset{(0.007)}{3.932 \times 10^{-18}}(x_{i} - \overline{x}).
+\tag{1}\]</span></span></p>
+<p><span id="eq-func"><span class="math display">\[
+\text{fitted } e_{i} = \underset{(4.973)}{1.837} - \underset{(0.001)}{0.001}(x_{i} - \overline{x})^{2}.
+\tag{2}\]</span></span></p>
+<p><span id="eq-hetero"><span class="math display">\[
+\text{fitted } e_{i}^{2} = \underset{(757.285)}{313.210} + \underset{(0.178)}{0.357}x_{i}.
+\tag{3}\]</span></span></p>
+<ol start="2" type="a">
+<li>Explain which diagnostic regressions (Equations <a href="#eq-funcwrong" class="quarto-xref">1</a>, <a href="#eq-func" class="quarto-xref">2</a>, <a href="#eq-hetero" class="quarto-xref">3</a>) you would use to test/check for</li>
+</ol>
+<ul>
+<li>Functional misspecification</li>
+<li>Heteroskedasticity</li>
+<li>The presence of outliers</li>
+</ul>
+<ol start="3" type="a">
+<li><p>Suppose you perform a Breusch-Pagan test, as you might have done in part b, and you detect heteroskedasticity. However, you are not convinced that you modeled the heteroskedasticity appropriately in the test equation. Propose a testing procedure that could help you confirm that you did.</p></li>
+<li><p>Suppose that you find evidence, based on the results in part c, that you captured heteroskedasticity well by the test in b. Explain how you would proceed testing for normality of the errors.</p></li>
+</ol>
+<div class="callout callout-style-default callout-caution callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li>The following subquestions can be answered as follows:</li>
+</ol>
+<ul>
+<li>We compute <span class="math inline">\(t = (0.45 - 0.50)/0.05 = -1\)</span>. Since <span class="math inline">\(|t| = 1 &lt; 1.98\)</span>, we fail to reject the null hypothesis.</li>
+<li>The estimated value of the intercept is the estimated average house price given that house size equals zero square feet. Given that such a situation does not occur, the intercept does not have a meaningful interpretation.</li>
+<li>Note that the table reveals that <span class="math inline">\(n-2 = 98\)</span> (thus <span class="math inline">\(n=100\)</span>). For <span class="math inline">\(\beta_1\)</span>: <span class="math inline">\([50.20 \pm 1.98 \times 8.15] = [34.063, 66.337]\)</span>. For <span class="math inline">\(\beta_2\)</span>: <span class="math inline">\([0.45 \pm 1.98 \times 0.05] = [0.351, 0.549]\)</span>.</li>
+</ul>
+<ol start="2" type="a">
+<li>The following subquestions can be answered as follows:</li>
+</ol>
+<ul>
+<li>Functional misspecification can be tested using Equation <a href="#eq-func" class="quarto-xref">2</a>}. However, the <span class="math inline">\(t\)</span>-statistic on the estimated slope equals <span class="math inline">\(t = 0.001/0.001 = 1 &lt; 1.98\)</span>, thus we cannot reject the null that the slope coefficient equals zero. There is no clear evidence for functional misspecification.</li>
+<li>Based on <a href="#eq-hetero" class="quarto-xref">3</a>}, we can perform the Breusch-Pagan test which yields <span class="math inline">\(t = 0.357/0.178 = 2.01 &gt; 1.98\)</span> and thus we reject the null that the slope equals zero. Hence, based on a <span class="math inline">\(5\%\)</span> significance level, we conclude heteroskedasticity. However, we note that we are very close to the critical value, so the evidence is not very strong.</li>
+<li>The estimation results cannot be used to test for outliers. Note that <a href="#eq-funcwrong" class="quarto-xref">1</a> cannot be used for anything (the slope coefficient is estimated to be zero by the first-order conditions of least squares).</li>
+</ul>
+<ol start="3" type="a">
+<li><p>In part b we saw that we reject the null hypothesis of homoskedasticity, but the test result was very close to the critical value. One could save the standardized residuals as <span class="math inline">\(e_{i}/\hat{\sigma}_{i} = \hat{u}_{i}/\sqrt{313.210 + 0.357 x_{i}}\)</span>. Based on this, the Breusch-Pagan test could be performed again: <span class="math display">\[
+\left( \frac{e_{i}}{\hat{\sigma}_{i}} \right)^2 = \gamma_1 + \gamma_2 x_{i} + \epsilon_i,
+\]</span> and then testing <span class="math inline">\(H_{0}: \gamma_2 = 0\)</span> versus <span class="math inline">\(H_{1}: \gamma_2 \neq 0\)</span>. If we reject the null hypothesis, adding other functions of <span class="math inline">\(X_{i}\)</span> could be considered (e.g.&nbsp;polynomial functions) in order to adequately model the source of heteroskedasticity.</p></li>
+<li><p>Since we have evidence of heteroskedasticity, it is best to perform the test of normality on the standardized residuals. If the conditional distribution of error <span class="math inline">\(u_{i}\)</span> given <span class="math inline">\(x_{i}\)</span> is heteroskedastic, then the unconditional distribution of the error <span class="math inline">\(u_{i}\)</span> is not a normal distribution. Therefore, it is advisable to use the standardized residuals instead of the residuals. Using the result of the Breusch-Pagan regression equation, we can define the standardized residuals as <span class="math display">\[
+e_{i}/\sqrt{313.210 + 0.357 x_{i}}.
+\]</span> We can perform e.g.&nbsp;a Jarque-Bera test on this quantity to test for normality.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="remaining-exercises" class="level2">
+<h2 class="anchored" data-anchor-id="remaining-exercises">Remaining exercises</h2>
+<p>More exercises will be posted after the Friday class. Because they will be explicitly used during the class to put you to the test, they are not posted yet.</p>
 
 
+</section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-copyright"><h2 class="anchored quarto-appendix-heading">Copyright</h2><div class="quarto-appendix-contents"><div>Sean Telg, 2026. All Rights Reserved</div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

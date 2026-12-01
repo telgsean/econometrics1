@@ -5,3 +5,160 @@ author:
       url: https://research.vu.nl/en/persons/sean-telg/
 copyright: "Sean Telg, 2026. All Rights Reserved"
 ---
+
+## Exercise 1
+Consider the multiple linear regression model
+$$
+y = X\beta + u.
+$$
+Suppose $X$ is random and all assumptions hold except for homoskedasticity. In case of heteroskedasticity, we no longer have $\Var(u | X) = \sigma^{2}I_{n}$ but instead we write $\Var(u | X) = \Omega$.
+
+a. Write out the $\Omega$ matrix explicitly. Can we not write it as $\Var(u | X) = I_{n}\sigma^{2}$, where $\sigma_{2}$ is a vector?
+
+b. In last week's material, we have considered the Breusch-Pagan test for the simple linear regression model. Explain how you would extend the test to the multiple linear regression model.
+
+c. How would you test for normality?
+
+d. Imagine sample size $n$ is relatively small. Why should you be cautious with the test for normality?
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. Note that
+$$
+\Omega =
+\begin{pmatrix}
+\sigma_{1}^{2} & 0 & \ldots & 0 \\
+0 & \sigma_{2}^{2} & \ldots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \ldots & \sigma_{n}^{2}
+\end{pmatrix}.
+$$
+This matrix cannot be written in the form $I_{n}\sigma^{2}$ for $\sigma^{2} = (\sigma_{1}^{2}, \ldots, \sigma_{n}^{2})'$. The resulting object is not a matrix, but a vector.
+
+b. Let $v = (e_{1}^{2}, \ldots, e_{n}^{2})'$. Note that we could write the Breusch Pagan test regression as
+$$
+v = X\alpha + \varepsilon,
+$$
+and then perform an $F$-test instead of a $t$-test. That is, we test the null that all $alpha$, except the intercept, equal zero versus the alternative that at least one of the $\alpha$ (except the intercept) are different from zero. From the regression output it can be seen which of the variables in $X$ contribute most to explaining the variation in $v$. (In fact, we could also have another matrix than $X$, e.g. $Z$, which also contains other functions of the variables in $X$.)
+
+c. If there is heteroskedasticity, note that we can save $\hat{\sigma}_{i} = \sqrt{\hat{\alpha}_{1} + \hat{\alpha}_{2}x_{i, 2} + \hat{\alpha}_{k} x_{i,k}}$. Provided $\hat{\sigma} > 0$ for all $i$, we can form the standardized residuals $e_{i}/\hat{\sigma}_{i}$ for all $i$, and perform the Jarque-Bera test on them.
+
+d. Note that the Jarque-Bera test is $\chi^{2}(2)$ asymptotically and thus it is only a good approximation whenever the sample size is relatively large.
+
+:::
+
+## Exercise 2
+Suppose we have the simple linear regression model
+$$
+y_{i} = \beta_{1} + \beta_{2}x_{i} + u_{i},
+$$
+where $\Var(u_{i}|x_{i}) = \sigma^{2}x_{i}^{2}$ where $x_{i} > 0$ for all $i$. Derive the transformed model with homoskedastic errors that is suitable for weighted least squares. What can you say about the intercept and slope coefficient for this model?
+
+::: {.callout-caution title="Hint" collapse = true}
+
+What is $\sqrt{f(x_{i})}$ in this case?
+
+:::
+
+
+
+## Exercise 3
+
+You are given cross-sectional data from a housing market study. The data set includes information on housing prices $P_i$
+(in thousands of dollars) and house sizes $S_i$ (in square feet) and the goal is to determine their relationship. 
+You estimate the simple linear regression model
+$$
+P_i = \beta_1 + \beta_2 S_i + u_i,  \qquad (i = 1, 2, \ldots, n),  
+$$
+by least squares and obtain the results in @tbl-estimationresults.
+
++-----------+----------+----------------+---------------+----------------------------+
+| **Dependent variable:** *Housing Prices*                                           |
++===========+==========+================+===============+============================+
+|           | Estimate | Standard Error | $t$-statistic | $95\%$ confidence interval |
++-----------+----------+----------------+---------------+----------------------------+     
+|(Intercept)| 50.20    | 8.15           | 6.16          | $\ldots$                   |
++-----------+----------+----------------+---------------+----------------------------+
+| Size      | 0.45     | 0.05           | 9.00          | $\ldots$                   |
++===========+==========+================+===============+============================+
+| Residual standard error: 15.00 on 98 degrees of freedom                            |
++-----------+----------+----------------+---------------+----------------------------+ 
+|$R^{2} = 0.65$                                                                      |          
++-----------+----------+----------------+---------------+----------------------------+ 
+
+: Estimation results for *Housing Prices*. {#tbl-estimationresults}
+
+Moreover, you are given the following table of critical values for the $t$-distribution:
+
+| $\nu$ | 97.5% percentile | $\nu$ | 97.5% percentile |
+|:---:|:---:|:---:|:---:|
+| 10 | 2.23 | 100 | 1.98 |
+| 20 | 2.09 | 250 | 1.97 |
+| 30 | 2.04 | 500 | 1.96 |
+| 40 | 2.02 | 1,000 | 1.96 |
+| 50 | 2.01 | $\infty$ | 1.96 |
+
+: Critical values of the $t$-distribution with $\nu$ degrees of freedom. {#tbl-critval}
+
+a. Answer the following questions about @tbl-estimationresults. In case you require critical values, choose the best option from @tbl-critval. 
+
+- Test $H_{0}: \beta_{2} = 0.5$ against the alternative $H_{1}: \beta_{2} \neq 0.5$.
+- Interpret the estimated value of the intercept. Does it have a meaningful interpretation?
+- Compute the two missing $95\%$ confidence intervals in @tbl-estimationresults.
+
+From your Econometrics class, you remember that it is important to test the assumptions underlying the linear regression model and the least-squares estimation method. You run the following regressions but forget to write down what they are for.
+
+$$
+\text{fitted } e_{i} = \underset{(3.209)}{3.553 \times 10^{-16}} - \underset{(0.007)}{3.932 \times 10^{-18}}(x_{i} - \overline{x}).
+$$ {#eq-funcwrong}
+
+$$
+\text{fitted } e_{i} = \underset{(4.973)}{1.837} - \underset{(0.001)}{0.001}(x_{i} - \overline{x})^{2}.
+$$ {#eq-func}
+
+$$
+\text{fitted } e_{i}^{2} = \underset{(757.285)}{313.210} + \underset{(0.178)}{0.357}x_{i}. 
+$$ {#eq-hetero} 
+
+b. Explain which diagnostic regressions (Equations @eq-funcwrong, @eq-func, @eq-hetero) you would use to test/check for
+
+- Functional misspecification
+- Heteroskedasticity
+- The presence of outliers
+
+c. Suppose you perform a Breusch-Pagan test, as you might have done in part b, and you detect heteroskedasticity. However, you are not convinced that you modeled the heteroskedasticity appropriately in the test equation. Propose a testing procedure that could help you confirm that you did.
+
+d. Suppose that you find evidence, based on the results in part c, that you captured heteroskedasticity well by the test in b. Explain how you would proceed testing for normality of the errors. 
+
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. The following subquestions can be answered as follows:
+
+- We compute $t = (0.45 - 0.50)/0.05 = -1$. Since $|t| = 1 < 1.98$, we fail to reject the null hypothesis.
+- The estimated value of the intercept is the estimated average house price given that house size equals zero square feet. Given that such a situation does not occur, the intercept does not have a meaningful interpretation.
+- Note that the table reveals that $n-2 = 98$ (thus $n=100$). For $\beta_1$: $[50.20 \pm 1.98 \times 8.15] = [34.063, 66.337]$. For $\beta_2$: $[0.45 \pm 1.98 \times 0.05] = [0.351, 0.549]$.
+
+b. The following subquestions can be answered as follows:
+
+- Functional misspecification can be tested using Equation @eq-func}. However, the $t$-statistic on the estimated slope equals $t = 0.001/0.001 = 1 < 1.98$, thus we cannot reject the null that the slope coefficient equals zero. There is no clear evidence for functional misspecification.
+- Based on @eq-hetero}, we can perform the Breusch-Pagan test which yields $t = 0.357/0.178 = 2.01 > 1.98$ and thus we reject the null that the slope equals zero. Hence, based on a $5\%$ significance level, we conclude heteroskedasticity. However, we note that we are very close to the critical value, so the evidence is not very strong.
+- The estimation results cannot be used to test for outliers. Note that @eq-funcwrong cannot be used for anything (the slope coefficient is estimated to be zero by the first-order conditions of least squares).
+
+c. In part b we saw that we reject the null hypothesis of homoskedasticity, but the test result was very close to the critical value. One could save the standardized residuals as $e_{i}/\hat{\sigma}_{i} = \hat{u}_{i}/\sqrt{313.210 + 0.357 x_{i}}$. Based on this, the Breusch-Pagan test could be performed again:
+$$
+\left( \frac{e_{i}}{\hat{\sigma}_{i}} \right)^2 = \gamma_1 + \gamma_2 x_{i} + \epsilon_i,
+$$
+and then testing $H_{0}: \gamma_2 = 0$ versus $H_{1}: \gamma_2 \neq 0$. If we reject the null hypothesis, adding other functions of $X_{i}$ could be considered (e.g. polynomial functions) in order to adequately model the source of heteroskedasticity.
+
+d. Since we have evidence of heteroskedasticity, it is best to perform the test of normality on the standardized residuals. 
+If the conditional distribution of error $u_{i}$ given $x_{i}$ is heteroskedastic, then the unconditional distribution of the error $u_{i}$ is not a normal distribution. Therefore, it is advisable to use the standardized residuals instead of the residuals. Using the result of the Breusch-Pagan regression equation, we can define the standardized residuals as
+$$
+e_{i}/\sqrt{313.210 + 0.357 x_{i}}.
+$$
+We can perform e.g. a Jarque-Bera test on this quantity to test for normality.
+
+:::
+
+## Remaining exercises
+More exercises will be posted after the Friday class. Because they will be explicitly used during the class to put you to the test, they are not posted yet.
