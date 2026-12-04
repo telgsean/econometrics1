@@ -189,7 +189,7 @@ c. It is important to note that we assume that $X$ is nonrandom. Therefore, we h
 $$
 \begin{aligned}
 E(y) = E(X\beta + u) = X\beta + E(u) = X\beta, \\
-\var(y) = \var(X\beta + u) = \var(u) = \sigma^{2}I_{n}.
+\Var(y) = \Var(X\beta + u) = \Var(u) = \sigma^{2}I_{n}.
 \end{aligned}
 $$
 Because of this, $y$ is simply seen as the sum of a constant $X\beta$ and random variable $u$. When we add a constant to a normal distribution, the mean of this distribution increases by exactly the constant. Note that the situation is quite different for $X$ random, as we cannot pull it out of the expectation. 
@@ -212,7 +212,7 @@ $$
 \hat{\beta} = (x'x)^{-1}x'y = \frac{\sum_{i=1}^{n} x_{i}y_{i}}{\sum_{i=1}^{n} x_{i}^{2}}.
 $$
 
-e. Note that $\frac{(n-k)s^2}{\sigma^{2}} \sim \chi^{2}(n-k)$. Since $E\left(\frac{(n-k)s^2}{\sigma^{2}} \right) = (n-k)$ and $\var\left( \frac{(n-k)s^2}{\sigma^{2}} \right) = 2(n-k)$, we get $E(s^2) = \sigma^{2}$ and $\Var(s^{2}) = 2\sigma^{4}/(n-k)$. Thus, the estimator is unbiased, but since $\Var(s^{2}) = 2\sigma^{4}/(n-k) > 2\sigma^{4}/n$, $s^2$ does not attain the Cramér-Rao lower bound.
+e. Note that $\frac{(n-k)s^2}{\sigma^{2}} \sim \chi^{2}(n-k)$. Since $E\left(\frac{(n-k)s^2}{\sigma^{2}} \right) = (n-k)$ and $\Var\left( \frac{(n-k)s^2}{\sigma^{2}} \right) = 2(n-k)$, we get $E(s^2) = \sigma^{2}$ and $\Var(s^{2}) = 2\sigma^{4}/(n-k)$. Thus, the estimator is unbiased, but since $\Var(s^{2}) = 2\sigma^{4}/(n-k) > 2\sigma^{4}/n$, $s^2$ does not attain the Cramér-Rao lower bound.
 
 Because $\hat{\sigma}^{2} = \frac{n-k}{n}s^2$, we know that $\hat{\sigma}^2$ is biased and thus the Cramér-Rao lower bound is not applicable. However, we could still calculate the variance as $\Var(\hat{\sigma}^{2}) = \Var\left(\frac{n}{n-k}s^2\right) = \left(\frac{n-k}{n}\right)^2 \times 2\sigma^{4}/(n-k) = \frac{2\sigma^{4}(n-k)}{n^2}$, which reveals that it is unequal to the provided lower bound.
 
@@ -261,7 +261,7 @@ c. You perform a test for functional misspecification and find strange results. 
 
 d. Next, you run the regression 
 $$
-\textit{fitted} $e^2_{i} = \underset{(0.459)}{1.887} - \underset{(0.324)}{0.972} \times \mbox{Private}_{i}
+\textit{fitted } e^2_{i} = \underset{(0.459)}{1.887} - \underset{(0.324)}{0.972} \times \mbox{Private}_{i}
 $$ 
 to test for homoskedasticity.
 
@@ -285,10 +285,10 @@ c. Since the independent variable only takes two values, the linear regression *
 
 d. We can answer the subquestions as follows:
 
-- We are interested in the quantity $\mbox{Var}(u_{i}|x_{i}) = E(u_{i}^{2} | x_{i}) - (E(u_{i}|x_{i}))^2$. By Assumption (2.3a), we know that $E(u_{i}|x_{i}) = 0$, so we can focus on $E(u_{i}^{2} | x_{i})$. Since a linear regression exactly represents a conditional mean, we get the desired result. Since $u_{i}$ is not observable, we use the residuals $\hat{u}_{i}$ instead.
+- We are interested in the quantity $\mbox{Var}(u_{i}|x_{i}) = E(u_{i}^{2} | x_{i}) - (E(u_{i}|x_{i}))^2$. By Assumption (2.3a), we know that $E(u_{i}|x_{i}) = 0$, so we can focus on $E(u_{i}^{2} | x_{i})$. Since a linear regression exactly represents a conditional mean, we get the desired result. Since $u_{i}$ is not observable, we use the residuals $e_{i}$ instead.
 - Note that the coefficient (in class denoted $\alpha_{2}$) is significantly different from zero, as $t = -0.972/0.324 = -3 < -1.99$. Thus, the variance of the error term is indeed different for public and private colleges. 
 
-\begin{solution}
+
 Note that the procedure is as follows:
 
 - Perform LS on the original model, which regresses the log number of crimes ($y$) on the binary variable private ($x$).
@@ -296,7 +296,7 @@ Note that the procedure is as follows:
 $\widehat{\sigma}^{2}_{i,0} = 1.887$ for $x_{i} = 0$ and $\widehat{\sigma}^{2}_{i,1} = 1.887 - 0.972 = 0.915$ for $x_{i} = 1$.
 - Perform WLS by minimizing
 $$
-\sum_{i=1}^{n_{0}} \frac{1}{1.887} (Y_{i} - \beta_0 - \beta_1 X_{i})^{2} + \sum_{i=1}^{n_{1}} \frac{1}{0.915} (Y_{i} - \beta_0 - \beta_1 X_{i})^{2},  
+\sum_{i=1}^{n_{0}} \frac{1}{1.887} (y_{i} - \beta_1 - \beta_2 x_{i})^{2} + \sum_{i=1}^{n_{1}} \frac{1}{0.915} (y_{i} - \beta_1 - \beta_2 x_{i})^{2},  
 $$
 where $n_{0}$ and $n_{1}$ represents the number of observations involving $x_{i} = 0$ and $x_{i} = 1$, respectively. Since the private institutes have
 a lower variance, their observations get a higher weight.
