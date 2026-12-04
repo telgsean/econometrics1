@@ -74,7 +74,7 @@ website:
           text: "Week 6"
         - href: ./part 2/exercises-week6.qmd
           text: "Exercises Week 6"
-        - href: ./part 2/exam-practice.qmd
+        - href: ./part 2/exam-practice2.qmd
           text: "Exam Practice"       
 
 format:

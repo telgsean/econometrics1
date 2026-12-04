@@ -677,7 +677,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../part 2/exam-practice.html" class="sidebar-item-text sidebar-link">
+  <a href="../part 2/exam-practice2.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Exam Practice</span></a>
   </div>
 </li>
@@ -696,7 +696,7 @@ window.Quarto = {
   <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link active" data-scroll-target="#exercise-1">Exercise 1</a></li>
   <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2">Exercise 2</a></li>
   <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3">Exercise 3</a></li>
-  <li><a href="#remaining-exercises" id="toc-remaining-exercises" class="nav-link" data-scroll-target="#remaining-exercises">Remaining exercises</a></li>
+  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4">Exercise 4</a></li>
   </ul>
 </nav>
     </div>
@@ -735,7 +735,7 @@ window.Quarto = {
 y = X\beta + u.
 \]</span> Suppose <span class="math inline">\(X\)</span> is random and all assumptions hold except for homoskedasticity. In case of heteroskedasticity, we no longer have <span class="math inline">\(\Var(u | X) = \sigma^{2}I_{n}\)</span> but instead we write <span class="math inline">\(\Var(u | X) = \Omega\)</span>.</p>
 <ol type="a">
-<li><p>Write out the <span class="math inline">\(\Omega\)</span> matrix explicitly. Can we not write it as <span class="math inline">\(\Var(u | X) = I_{n}\sigma^{2}\)</span>, where <span class="math inline">\(\sigma_{2}\)</span> is a vector?</p></li>
+<li><p>Write out the <span class="math inline">\(\Omega\)</span> matrix explicitly. Can we not write it as <span class="math inline">\(\Var(u | X) = I_{n}\sigma^{2}\)</span>, where <span class="math inline">\(\sigma^{2}\)</span> is a vector?</p></li>
 <li><p>In last week’s material, we have considered the Breusch-Pagan test for the simple linear regression model. Explain how you would extend the test to the multiple linear regression model.</p></li>
 <li><p>How would you test for normality?</p></li>
 <li><p>Imagine sample size <span class="math inline">\(n\)</span> is relatively small. Why should you be cautious with the test for normality?</p></li>
@@ -973,9 +973,55 @@ e_{i}/\sqrt{313.210 + 0.357 x_{i}}.
 </div>
 </div>
 </section>
-<section id="remaining-exercises" class="level2">
-<h2 class="anchored" data-anchor-id="remaining-exercises">Remaining exercises</h2>
-<p>More exercises will be posted after the Friday class. Because they will be explicitly used during the class to put you to the test, they are not posted yet.</p>
+<section id="exercise-4" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4">Exercise 4</h2>
+<p>In this exercise, we are going to follow an empirical researcher. She has ran a regression on <span class="math inline">\(n = 420\)</span> observations. She saves the residuals, and based on them, she estimates the following regression: <span class="math display">\[
+\textit{fitted } e_{i}^{2} = \underset{(213.22)}{865.47} - \underset{(11.18)}{26.57}x_{i},
+\]</span> which has an <span class="math inline">\(R^{2} = 0.014\)</span>.</p>
+<ol type="a">
+<li>What is your conclusion based on significance level <span class="math inline">\(\alpha \in \{ 0.01, 0.05 \}\)</span>?</li>
+</ol>
+<p>Because she is not sure, she repeats the produre but instead includes <span class="math inline">\(x_{i}^{2}\)</span> as a regressor. The outcome is as follows: <span class="math display">\[
+\textit{fitted } e_{i}^{2} = \underset{(412.32)}{850.33} - \underset{(0.28)}{0.64}x_{i}^{2},
+\]</span> which has an <span class="math inline">\(R^{2} = 0.012\)</span>.</p>
+<ol start="2" type="a">
+<li>What is your conclusion based on significance level <span class="math inline">\(\alpha \in \{ 0.01, 0.05 \}\)</span>? Which specification fits best according to you? The one in a. or b.?</li>
+</ol>
+<p>To construct proper prediction intervals, our researcher wants to model the dependence of the variance of <span class="math inline">\(u_{i}\)</span> on <span class="math inline">\(x_{i}\)</span>.</p>
+<ol start="3" type="a">
+<li>Show that the standardized errors indeed have constant variance.</li>
+</ol>
+<p>If <span class="math inline">\(\sigma_{i}^{2} = \alpha_{1} + \alpha_{2}x_{i}\)</span> is the correct specification of the variance, then the standardized residuals (or scaled residuals) are consistent estimators of the standardized errors.</p>
+<ol start="4" type="a">
+<li><p>Suppose our researcher is still not certain enough whether her procedures in a. and b. gave a proper estimate of <span class="math inline">\(\Var(u_{i}| x_{i})\)</span>. What would you advise her?</p></li>
+<li><p>Our researcher wants to construct prediction intervals of the form <span class="math display">\[
+\left[\hat{E}(y_{i} | x_{i} = x) + c_{\alpha/2} \times \sqrt{\Var(u_{i})}, \quad \hat{E}(y_{i} | x_{i} = x) + c_{1-\alpha/2} \times \sqrt{\Var(u_{i})} \right],
+\]</span> because her sample size is rather large. Besides heteroskedasticity, she also found non-normality using the Jarque-Bera test on the standardized residuals. What would you advise her to do? What do you think is the effect on the width of the prediction intervals?</p></li>
+</ol>
+<div class="callout callout-style-default callout-caution callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Since <span class="math inline">\(-2.38 &lt; -1.96\)</span>, we reject the null of homoskedasticity at the <span class="math inline">\(5\%\)</span> significance level. Since <span class="math inline">\(-2.38 &gt; -2.57%\)</span>, we do not reject the null hypothesis of homoskedasticity at the <span class="math inline">\(1\%\)</span> significance level. Thus, the model fit is quite low, but we do find evidence of heteroskedasticity at the <span class="math inline">\(5\%\)</span> significance level.</p></li>
+<li><p>Since <span class="math inline">\(-2.27 &lt; -1.96\)</span>, we reject the null of homoskedasticity at the <span class="math inline">\(5\%\)</span> significance level. Since <span class="math inline">\(-2.27 &gt; -2.57%\)</span>, we do not reject the null hypothesis of homoskedasticity at the <span class="math inline">\(1\%\)</span> significance level. The fit in terms of <span class="math inline">\(R^{2}\)</span> is even lower (although slightly). Thus, we prefer the procedure in a. Another option might be to run a regression with both <span class="math inline">\(x\)</span> and <span class="math inline">\(x^{2}\)</span> included.</p></li>
+<li><p>Note that <span class="math display">\[
+\Var \left( \frac{u_{i}}{\sigma_{i}} \Big| x_{i} \right) = \frac{1}{\sigma^{2}_{i}} \Var(u_{i}| x_{i}) = \frac{\sigma^{2}_{i}}{\sigma^{2}_{i}} = 1.
+\]</span></p></li>
+<li><p>She could perform the Breusch-Pagan test again, but this time with the <strong>standardized residuals</strong> as dependent variable. If this variance is well-specified, we should no longer find a significant effect on <span class="math inline">\(x_{i}\)</span>.</p></li>
+<li><p>Since there is non-normality of the standardized errors, we have to find a more suitable distribution. We can use the standardized residuals and either (i) estimate a known non-normal distribution for the residuals and take the appropriate percentiles, or (ii) use the empirical distribution of the standardized residuals and compute the appropriate percentiles. Generally, non-normality in finite samples widens the interval but it need not be. It could be that the standardized residuals have even lighter tails than the normal distribution (but this is often not the case in empirical applications). Since there is heteroskedasticity, we need to replace <span class="math inline">\(\Var(u_{i})\)</span> by <span class="math inline">\(\Var(u_{i} | x_{i})\)</span> and we can plug in the estimate we obtain from the Breusch-Pagan test regression. In a similar fashion here: the prediction interval typically widens from this operation, but it need not be (and depends on value of <span class="math inline">\(x\)</span> for which we evaluate the interval).</p></li>
+</ol>
+</div>
+</div>
+</div>
 
 
 </section>

@@ -13,7 +13,7 @@ y = X\beta + u.
 $$
 Suppose $X$ is random and all assumptions hold except for homoskedasticity. In case of heteroskedasticity, we no longer have $\Var(u | X) = \sigma^{2}I_{n}$ but instead we write $\Var(u | X) = \Omega$.
 
-a. Write out the $\Omega$ matrix explicitly. Can we not write it as $\Var(u | X) = I_{n}\sigma^{2}$, where $\sigma_{2}$ is a vector?
+a. Write out the $\Omega$ matrix explicitly. Can we not write it as $\Var(u | X) = I_{n}\sigma^{2}$, where $\sigma^{2}$ is a vector?
 
 b. In last week's material, we have considered the Breusch-Pagan test for the simple linear regression model. Explain how you would extend the test to the multiple linear regression model.
 
@@ -160,5 +160,53 @@ We can perform e.g. a Jarque-Bera test on this quantity to test for normality.
 
 :::
 
-## Remaining exercises
-More exercises will be posted after the Friday class. Because they will be explicitly used during the class to put you to the test, they are not posted yet.
+## Exercise 4
+In this exercise, we are going to follow an empirical researcher. She has ran a regression on $n = 420$ observations. She saves the residuals, and based on them, she estimates the following regression:
+$$
+\textit{fitted } e_{i}^{2} = \underset{(213.22)}{865.47} - \underset{(11.18)}{26.57}x_{i},
+$$
+which has an $R^{2} = 0.014$.
+
+a. What is your conclusion based on significance level $\alpha \in \{ 0.01, 0.05 \}$?
+
+Because she is not sure, she repeats the produre but instead includes $x_{i}^{2}$ as a regressor. The outcome is as follows:
+$$
+\textit{fitted } e_{i}^{2} = \underset{(412.32)}{850.33} - \underset{(0.28)}{0.64}x_{i}^{2},
+$$
+which has an $R^{2} = 0.012$.
+
+b. What is your conclusion based on significance level $\alpha \in \{ 0.01, 0.05 \}$? Which specification fits best according to you? The one in a. or b.?
+
+To construct proper prediction intervals, our researcher wants to model the dependence of the variance of $u_{i}$ on $x_{i}$.
+
+c. Show that the standardized errors indeed have constant variance.
+
+If $\sigma_{i}^{2} = \alpha_{1} + \alpha_{2}x_{i}$ is the correct specification of the variance, then the standardized residuals (or scaled residuals) are consistent estimators of the standardized errors. 
+
+d. Suppose our researcher is still not certain enough whether her procedures in a. and b. gave a proper estimate of $\Var(u_{i}| x_{i})$. What would you advise her?
+
+e. Our researcher wants to construct prediction intervals of the form 
+$$
+\left[\hat{E}(y_{i} | x_{i} = x) + c_{\alpha/2} \times \sqrt{\Var(u_{i})}, \quad \hat{E}(y_{i} | x_{i} = x) + c_{1-\alpha/2} \times \sqrt{\Var(u_{i})} \right],
+$$
+because her sample size is rather large. Besides heteroskedasticity, she also found non-normality using the Jarque-Bera test on the standardized residuals. What would you advise her to do? What do you think is the effect on the width of the prediction intervals?
+
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. Since $-2.38 < -1.96$, we reject the null of homoskedasticity at the $5\%$ significance level. Since $-2.38 > -2.57%$, we do not reject the null hypothesis of homoskedasticity at the $1\%$ significance level. Thus, the model fit is quite low, but we do find evidence of heteroskedasticity at the $5\%$ significance level.
+
+b. Since $-2.27 < -1.96$, we reject the null of homoskedasticity at the $5\%$ significance level. Since $-2.27 > -2.57%$, we do not reject the null hypothesis of homoskedasticity at the $1\%$ significance level. The fit in terms of $R^{2}$ is even lower (although slightly). Thus, we prefer the procedure in a. Another option might be to run a regression with both $x$ and $x^{2}$ included.
+
+c. Note that
+$$
+\Var \left( \frac{u_{i}}{\sigma_{i}} \Big| x_{i} \right) = \frac{1}{\sigma^{2}_{i}} \Var(u_{i}| x_{i}) = \frac{\sigma^{2}_{i}}{\sigma^{2}_{i}} = 1.
+$$
+
+d. She could perform the Breusch-Pagan test again, but this time with the **standardized residuals** as dependent variable. If this variance is well-specified, we should no longer find a significant effect on $x_{i}$.
+
+e. Since there is non-normality of the standardized errors, we have to find a more suitable distribution. We can use the standardized residuals and either (i) estimate a known non-normal distribution for the residuals and take the appropriate percentiles, or (ii) use the empirical distribution of the standardized residuals and compute the appropriate percentiles. Generally, non-normality in finite samples widens the interval but it need not be. It could be that the standardized residuals have even lighter tails than the normal distribution (but this is often not the case in empirical applications). Since there is heteroskedasticity, we need to replace $\Var(u_{i})$ by $\Var(u_{i} | x_{i})$ and we can plug in the estimate we obtain from the Breusch-Pagan test regression. In a similar fashion here: the prediction interval typically widens from this operation, but it need not be (and depends on value of $x$ for which we evaluate the interval).
+
+:::
+
+

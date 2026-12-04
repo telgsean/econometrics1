@@ -1,0 +1,304 @@
+---
+title: "Exam Practice"
+author:
+    - name: Sean Telg
+      url: https://research.vu.nl/en/persons/sean-telg/
+html:
+    code-fold: true
+copyright: "Sean Telg, 2026. All Rights Reserved"
+
+
+---
+
+The exercises below are a mix of exam questions of the previous years. Because the course setup has changed, these exercises have been "translated" to the current notation. The emphasis of the course has also shifted, which means that some exercises might be quite lengthy on specific topics. Nonetheless, the present good preparation material (practicing a lot is important!)
+
+## Exercise 1
+*(Partly repetition of Period 1. Relevant now because we now actually covered weighted least squares).* Suppose we are given the linear regression model
+$$
+y = X\beta + u, \quad \E(u) = 0, \quad \Var(u) = \Omega,
+$$
+with $X$ a nonrandom $n \times k$ matrix of full column rank, $\beta$ a $k \times 1$ coefficient vector, and $\Omega$ a positive definite $n \times n$ variance matrix, which may be nondiagonal.
+
+a. Consider the linear unbiased estimator $A'y$ of the linear combination $W'\beta$ for some given matrix $W$. Show that $A'X = W'$.
+
+b. For the case $\Omega = \sigma^{2}I_{n}$, find the choice of $A$ that minimizes $\Var(A'y)$. Use the decomposition $D = A - X(X'X)^{-1}W$ in your solution.
+
+c. Apply a transformation to the linear regression model to derive the best linear unbiased estimator in the case where $\Omega$ is a known positive definite matrix.
+
+d. Suppose $\Omega$ is diagonal. What potential problem could we model in this way?
+
+e. Suppose that the matrix $\Omega$ is still diagonal, but not a known matrix. How would you proceed?
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. Unbiasedness requires
+$$
+E(A'y) = A'E(y) = A'X\beta = W'\beta.
+$$
+Since this has to hold for all $\beta$, we must have $A'X=W'$.
+
+b. Since $A'X = W'$, we see that
+$$
+D'X = A'X - W'(X'X)^{-1}X'X = A'X - W' = 0,
+$$
+and hence,
+$$
+\begin{aligned}
+A'A
+&=(D + X(X'X)^{-1}W)'(D + X(X'X)^{-1}W)\\
+&=D'D + W'(X'X)^{-1}X'X(X'X)^{-1}W\\
+&= D'D + W'(X'X)^{-1}W.
+\end{aligned}
+$$
+Since $\Var(A'y) = A'\sigma^{2}I_{n}A=\sigma^2 A'A$, this is minimized when $D'D=0$, that is, when $D=0$, so that $A = X(X'X)^{-1}W$.
+
+c. Because $\Omega$ is positive definite, its unique square root is defined and we can write $\Omega = \Omega^{1/2}\Omega^{1/2}$.
+This square root is also positive definite, hence nonsingular. If we transform
+$$
+y_{*} = \Omega^{-1/2}y, \qquad X_{*} = \Omega^{-1/2}X, \qquad u_{*} = \Omega^{-1/2}u,
+$$
+then we can write the regression model equivalently as
+$$
+y_{*} = X_{*}\beta + u_{*},
+$$
+where $E(u_{*}) = 0$ and
+$$
+\Var(u_{*}) = \Omega^{-1/2}\Var(u)\Omega^{-1/2}= \Omega^{-1/2}\Omega\Omega^{-1/2}=I_{n}.
+$$
+This is now the classical linear regression model, and hence the LS estimator for $\beta$,
+$$
+\hat{\beta} = (X_{*}'X_{*}^{})^{-1}X_{*}'y_{*}^{} = (X'\Omega^{-1}X)^{-1}X'\Omega^{-1}y,
+$$ 
+is the best linear unbiased estimator of $\beta$. This procedure is known as *generalized least squares* (GLS),
+and it allows for more general error variance specifications, such as autocorrelation and heteroskedasticity.
+
+d. In the LS method we choose $\beta$ such that the squared deviations are as small as possible.
+Each point $(x_{i},y_{i})$ has the same weight. Now suppose that we wish to allow different weights.
+Then we should minimize $\sum_i (u_i/\omega_{i})^2$ instead of $\sum_i u_i^2$ for some known constants $\omega_i$.
+This method is called *weighted least squares*. If we weight the $i$th observation by the inverse of the square
+root of the conditional variance of $u_{i}$ given $X$, we can deal with the problem of heteroskedasticity. Because of
+the weighting scheme (in $\Omega$), the errors in this weighted regression are homoskedastic, such that LS is BLUE
+(as we have seen above).
+
+e. In case $\Omega$ is not known, we have to find an estimate for it. Since all off-diagonal elements are zero, we only
+have to obtain the diagonal elements. We can obtain them by means of the Breusch-Pagan regression. That is, we estimate
+the model $y = X\beta + u$ and save the residuals $e$. We can now construct $v = (e_{1}^{2}, \ldots, e_{n}^{2})'$ and run
+the regression $v = Z\gamma + \varepsilon$, where $Z$ may contain (columns of) $X$, $Z$ may be exactly equal to $X$ exactly, or is a combination of $X$ and some functional transformations of columns in $X$. The fitted value of each element in $v$ can be used as an estimate of the heteroskedastic variance, which are the diagonal elements of $\Omega$.
+
+:::
+
+## Exercise 2
+Two researchers want to investigate the relationship between **years of education** ($x$) and the **logarithm of wage** ($y$). In particular, they hypothesize that *as years of education increase, they will become less important in explaining wage*. In other words, $x$ does not have a constant marginal effect on $y$, but rather a diminishing marginal effect.
+To investigate this claim, the researchers collected a data set of size $n=526$. Researcher A proposes to use the simple linear regression model
+$$
+y_{i} = \beta_{1} + \beta_{2} x_{i} + u_{i}, \qquad \qquad \quad (i=1,\ldots,n),
+$$ {#eq-model1}
+which we refer to as Model @eq-model1, while Researcher B wants to instead use
+$$
+y_{i} = \beta_{1} + \beta_{2} x_{i} + \beta_{3} x_{i}^{2} + u_{i}, \qquad (i=1,\ldots,n),
+$$ {#eq-model2}
+which we denote Model @eq-model2. The data set and the regressions estimated by least squares (LS) can be found in Figure 1, where the result of Model @eq-model1 is displayed
+in the left panel and the result of Model @eq-model2 in the right panel. In this exercise, you are going to use your knowledge of econometrics to help the researchers in their modeling process.
+
+![Figure 1 - Data and estimated linear regressions](images/Regressions.png)
+
+Let's first focus on the data and Model @eq-model1.
+
+a. Answer the following questions:
+
+- Comment on Figure 1. Why do we not observe the usual cloud of dots, but rather dots that are stacked on top of each other?
+- The estimated $\beta_{1}$ is 0.584. What is its interpretation?
+- The estimated $\beta_{2}$ is 0.083. What is its interpretation?
+- State a potential reason for $u_{i}$ to be correlated with $x_{i}$.
+
+We now return to the hypothesis that the researchers want to investigate. Researcher B defends her choice for Model @eq-model2 by claiming that Model @eq-model1 cannot be used to test the hypothesis.
+
+b. Do you agree with Researcher B? How can Model @eq-model2 be used to test the hypothesis? Can it still be considered a linear regression model?
+
+We have seen that the research question can influence the choice for a model. However, there might also be statistical reasons to distinguish between models. For this reason,
+Econometrician A performs some additional regressions based on the residuals of Model @eq-model1 (standard errors in parentheses):
+$$
+\text{fitted } e_{i} = \underset{(0.023)}{-0.044} + \underset{(0.001)}{0.006}(x_{i} - \overline{x})^{2} 
+$$ {#eq-func}
+$$
+\text{fitted } e_{i}^{2} = \underset{(0.075)}{0.167} - \underset{(0.006)}{0.005}x_{i} 
+$$ {#eq-hetero}
+$$
+\text{fitted } e_{i} = \underset{(0.001)}{2.420 \times 10^{-17}} - \underset{(0.001)}{1.234 \times 10^{-17}}(x_{i} - \overline{x}). 
+$$ {#eq-funcwrong}
+
+Moreover, a Jarque-Bera test performed on the residuals yields a $p$-value of 0.001.
+
+c. Answer the following questions:
+
+- Explain if and how the regressions in @eq-func, @eq-hetero and @eq-funcwrong can be used to test for the assumptions of 
+the linear regression model. Perform the tests and clearly state your conclusions.
+- Interpret the outcome of the Jarque-Bera test. 
+- Is there evidence in favor of using Model @eq-model2 based on these results? Explain why (not).
+
+We have seen that it is important to check or test (if possible) the assumptions of the linear regression model. However, it also raises the question whether **the order** in which you check or test them is important.
+
+d. Suppose we want to test for homoskedasticity, normality and functional misspecification. Explain concisely in what order you would test these assumptions and why.
+
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. The subquestions can be answered as follows.
+
+- The variable $x$ is a discrete random variable that only takes integer values, while $y$ is continuous. This creates the stacked dots.
+- It is the intercept of the model and represents the expected average log wage, given that $x=0$.
+- It is the slope of the model which tell us that, on average, one additional year of education increases the log wage by $0.083$.
+- In this application, the error term most likely contains other factors that determine wage. This could be intelligence, type of education, parents' education, training on the job, et cetera. For example, the type of education might be correlated with the years of education (e.g., obtaining a medical degree often takes longer than obtaining an economics degree). Mentioning possible functional misspecification (quadratic term) is also correct.
+
+b. Model @eq-model1 assumes a constant linear relationship between $x$ and $y$ and thus the hypothesis cannot be tested. Model 2 provides this flexibility: for the hypothesis to hold, we expect $\beta_{2} > 0$ and $\beta_{3} < 0$ (to obtain an inverted U-shape), but Figure 1 reveals the opposite result. Model @eq-model2 is linear in the $\beta$ parameters and is therefore still a linear regression model. Thus, we would answer the first and third question with yes. 
+
+c. The subquestions can be answered as follows.
+
+- The most important regression is @eq-func, which can be used to test for functional misspecification. We see that $|t| = |\frac{0.006}{0.001}| = 6 > 1.96$, which means that we reject the null of no functional misspecification. Hence, there is evidence that strict exogeneity is violated. We can use @eq-hetero to perform the Breusch-Pagan test with the null of homoskedasticity (Assumption IV). This one cannot be rejected, as $|t| = |\frac{0.005}{0.006}| = 0.833 < 1.96$. The remaining regression, @eq-funcwrong, is not informative. By construction, the slope coefficient is estimated to be zero (as a result of the first order condition of LS) and thus this regression cannot be used to test for strict exogeneity. 
+- The $p$-value of 0.001 reveals that the null hypothesis of a normally distributed error term is rejected.
+- Yes, but only one of these results is crucial. Functional misspecification is a direct violation of strict exogeneity and thus directly affects the assumptions needed to show unbiasedness, consistency and asymptotic normality of the least-squares estimator cannot be guaranteed. A remedy for the problem of misspecification is to include $x_{i}^{2}$ to the regression model, which is exactly what Model @eq-model2 does.
+
+d. For unbiasedness, consistency and asymptotic normality of the OLS estimators, we only require Assumptions 2.1, 2.2 and 2.3. Thus, one would first test for functional misspecification to ensure reliability of the results. We know that homoskedasticity is required for efficiency of the estimator, while the normality assumption can be considered a *luxury assumption* that simplifies inference (especially when sample size $n$ is small). This is one way to argue. More importantly, we know that the residuals cannot be normally distributed in case of heteroskedasticity (by construction as the variance $\sigma^{2}_{i}$ varies with $i$). In case of homoskedasticity, one performs the test of normality on the residuals; in case of heteroskedasticity, the test of normality is performed on the standardized residuals. Thus, the order should be functional misspecification $\rightarrow$ homoskedasticity $\rightarrow$ normality.
+
+:::
+
+## Exercise 3
+The following exercises are some short questions that can be answered in a few lines. Consider the linear model $y \sim N(X\beta, \sigma^{2}I_{n})$ with parameters $\beta$ and $\sigma^{2}$. All assumptions hold.
+
+a. Provide the least squares and maximum likelihood estimator of $\sigma^{2}$ and explain why they are **are not the same**. 
+*Hint: You do not have to derive the estimators; it is sufficient to just write them down.*
+
+b. An alternative estimator for $\sigma^{2}$ is $s^{2}_{*} = \frac{e'e}{n-k+2}$. Why would one consider such an estimator?
+
+c. Explain why the assumption $u \sim N(0,\sigma^{2}I_{n})$ directly translates into $y \sim N(X\beta, \sigma^{2}I_{n})$ for the linear regression model. Does this also hold when $X$ is random?
+
+Consider the simplified model $y = \beta x + u$ with a single regressor $x \neq 0$.
+
+d. Show that the least squares estimator is given by $b = (x'x)^{-1}x'y = \frac{\sum_{i=1}^{n} x_{i}y_{i}}{\sum_{i=1}^{n} x_{i}^{2}}$.
+
+e.  The Cramér-Rao bound for the error variance equals $2\sigma^{4}/n$. Do the LS estimator $s^{2} = e'e/(n-k)$ and ML estimator $\hat{\sigma}^{2} = e'e/n$ attain the Cramér-Rao lower bound?
+
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. In ML estimation, we obtain $\hat{\sigma}^2 = e'e/n$ by maximizing the log-likelihood with respect to $(\beta, \sigma^{2})$. The obtained estimator is invariant (property of ML estimation), but also biased (as ML estimators are generally biased). To derive the estimator $s^2 = e'e/(n - k)$ for $\sigma^{2}$ in the LS framework, we imposed unbiasedness in the derivation. In other words, both derivations are based on completely different principles.
+
+b. We have seen that LS imposes unbiasedness, while ML produces invariant estimators. However, one might be interested in an estimator that is not necessarily unbiased, but performs well in terms of bias-variance tradeoff. To assess this tradeoff, one typically considers the mean squared error. We have seen that $\mbox{MSE}(s_{*}^{2}) < \mbox{MSE}(s^2)$. Generally said, this estimator is *optimal* in terms of a different measure. 
+
+c. It is important to note that we assume that $X$ is nonrandom. Therefore, we have:
+$$
+\begin{aligned}
+E(y) = E(X\beta + u) = X\beta + E(u) = X\beta, \\
+\var(y) = \var(X\beta + u) = \var(u) = \sigma^{2}I_{n}.
+\end{aligned}
+$$
+Because of this, $y$ is simply seen as the sum of a constant $X\beta$ and random variable $u$. When we add a constant to a normal distribution, the mean of this distribution increases by exactly the constant. Note that the situation is quite different for $X$ random, as we cannot pull it out of the expectation. 
+
+d. We want to minimize the function
+$$
+\phi(\beta) = (y - \beta x)'(y - \beta x)
+$$
+with respect to $\beta$.
+Expand $\phi(\beta)$ as
+$$
+\phi(\beta) = y'y - \beta y'x - \beta x'y + \beta^{2} x'x = y'y - 2\beta x'y + \beta^{2} x'x.
+$$
+The first derivative is
+$$
+\frac{d\phi(\beta)}{d\beta} = -2x'y + 2\beta x'x.
+$$
+Setting the derivative equal to zero gives $2\beta x'x = 2x'y$, yielding the solution
+$$
+\hat{\beta} = (x'x)^{-1}x'y = \frac{\sum_{i=1}^{n} x_{i}y_{i}}{\sum_{i=1}^{n} x_{i}^{2}}.
+$$
+
+e. Note that $\frac{(n-k)s^2}{\sigma^{2}} \sim \chi^{2}(n-k)$. Since $E\left(\frac{(n-k)s^2}{\sigma^{2}} \right) = (n-k)$ and $\var\left( \frac{(n-k)s^2}{\sigma^{2}} \right) = 2(n-k)$, we get $E(s^2) = \sigma^{2}$ and $\Var(s^{2}) = 2\sigma^{4}/(n-k)$. Thus, the estimator is unbiased, but since $\Var(s^{2}) = 2\sigma^{4}/(n-k) > 2\sigma^{4}/n$, $s^2$ does not attain the Cramér-Rao lower bound.
+
+Because $\hat{\sigma}^{2} = \frac{n-k}{n}s^2$, we know that $\hat{\sigma}^2$ is biased and thus the Cramér-Rao lower bound is not applicable. However, we could still calculate the variance as $\Var(\hat{\sigma}^{2}) = \Var\left(\frac{n}{n-k}s^2\right) = \left(\frac{n-k}{n}\right)^2 \times 2\sigma^{4}/(n-k) = \frac{2\sigma^{4}(n-k)}{n^2}$, which reveals that it is unequal to the provided lower bound.
+
+:::
+
+## Exercise 4
+Suppose that we are given the model
+$$
+y = \beta \imath + u,
+$$
+for which we know that $\hat{\beta} = \overline{y}$.
+
+Show that the **exact sampling distribution** is given by $\hat{\beta} \sim N(\beta, \frac{\sigma^{2}}{n})$ and the **asymptotic distribution** by $\sqrt{n}(\hat{\beta} - \beta) \overset{d}{\rightarrow} N(0, \sigma^{2})$. To derive the exact sampling distribution, you may assume that all assumptions hold, for the asymptotic distribution all assumptions except normality holds.
+
+::: {.callout-caution title="Solution" collapse = true}
+
+**ESD**. Note that $\hat{\beta} = \overline{y} = \beta + \overline{u}$. Thus, if $u_{i} \sim N(0, \sigma^{2})$ by Assumption (2.3) and (2.4), then $\overline{u} \sim N(0,\sigma^{2}/n)$, because $\Var(\overline{u}) = \frac{1}{n^{2}}\sum_{i=1}^{n} \Var(u_{i}) = \sigma^{2}_{u}/n$ as $u_{i}$ is i.i.d. It follows that $\hat{\beta} \sim N(\beta, \sigma^{2}/n)$.  
+
+**AD**. Since $\hat{\beta} - \beta = \overline{u}$, we have $\sqrt{n}(\hat{\beta} - \beta) = \sqrt{n} \overline{u}$. Because $E(u_{i}) = 0$ by Assumption (2.3), we know that
+$$
+\frac{\overline{u}}{\sigma/\sqrt{n}} \overset{d}{\rightarrow} N(0,1),
+$$
+by the central limit theorem. Thus, $\sqrt{n} \overline{u} = \sqrt{n}(\hat{\beta} - \beta) \overset{d}{\rightarrow} \sigma N(0,1) = N(0,\sigma^{2})$, which is the desired result.
+
+:::
+
+## Exercise 5
+Suppose we have data at our disposal about $n = 77$ colleges in the United States. It includes the number of crimes on campus
+and whether the college is a private or public institute (takes value one if private, zero otherwise). After we take the natural logarithm 
+of the number of crimes, we run a simple linear regression and find the following result (standard errors in parentheses):
+$$
+\widehat{\mbox{Log Crime}}_{i} = \underset{(0.146)}{5.408} - \underset{(0.414)}{1.056} \times \mbox{Private}_{i}.
+$$
+
+a. Interpret the regression output using the following two subquestions.
+
+- Explain what the two estimated coefficients represent. Why is it not correct to call $\widehat{\beta}_{2}$ *the estimated slope coefficient* in this empirical application?
+- Are the two estimated coefficients significantly different from zero? Compute the appropriate $t$-statistics and compare them to the critical values of $\pm 1.99$. From what distribution do these critical values come?
+
+b. A researcher claims that the results of this linear regression can be used to test whether the average log number of crimes differs between private
+and public institutes. Do you agree with the researcher? If yes, how would you do it and what is your finding? If not, why not and what information is still missing?
+
+An important part of econometric modelling involves checking whether the assumptions underlying the linear regression model are met.
+
+c. You perform a test for functional misspecification and find strange results. Explain why it does not really make sense to perform this test here.
+
+d. Next, you run the regression 
+$$
+\textit{fitted} $e^2_{i} = \underset{(0.459)}{1.887} - \underset{(0.324)}{0.972} \times \mbox{Private}_{i}
+$$ 
+to test for homoskedasticity.
+
+- Explain (intuitively) why exactly this regression can be used to test for homoskedasticity. In particular, comment on the choice of dependent 
+and independent variable.
+- Confirm that we deal with heteroskedasticity by performing the Breusch-Pagan test. 
+
+e. Given the nature of the explanatory variable, the computation of the feasible weighted least squares (FWLS) estimator is heavily simplified. Explain the FWLS procedure in this case as precisely as you can.
+
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. The subquestions can be answered as follows.
+
+- The estimated intercept represents the sample mean of the log number of crimes for public institutes, while the estimated *slope* represents the difference between the sample mean of the log number of crimes for public and private institutes. Since the independent variable takes only two values (zero and one), it is not appropriate to call $\widehat{\beta}_{1}$ a slope: it rather represents the difference between two groups (the additional effect on average crimes when switching from public to private institutes - which is a reduction in this case, given the negative coefficient). 
+- Yes. For $\beta_{1}$, we find $t = 5.408/0.146 = 37.041 > 1.99$. For $\beta_{2}$, we get $t = -1.056/0.414 = -2.551 < -1.99$. Thus, in both cases, we reject the null hypothesis that the coefficient equals zero. The critical values come from the $t_{n-k}$ distribution, where sample size $n = 77$ and the number of regressors $k = 2$.
+
+b. We should agree with the researcher and frankly we already performed the test. If $\beta_{1}$ is significantly different from zero, we can claim that the mean log number of crimes indeed differs between private and public institutes. We found $t^{act} = -2.551 < -1.99$, which suggests that the average log number of crimes is significantly lower for private institutes.
+
+c. Since the independent variable only takes two values, the linear regression *line* connects the sample means of log number of crimes for both categories. We can always draw a straight line between two points, so it would not make sense to test whether a quadratic (or e.g. cubic) relationship fits better. 
+
+d. We can answer the subquestions as follows:
+
+- We are interested in the quantity $\mbox{Var}(u_{i}|x_{i}) = E(u_{i}^{2} | x_{i}) - (E(u_{i}|x_{i}))^2$. By Assumption (2.3a), we know that $E(u_{i}|x_{i}) = 0$, so we can focus on $E(u_{i}^{2} | x_{i})$. Since a linear regression exactly represents a conditional mean, we get the desired result. Since $u_{i}$ is not observable, we use the residuals $\hat{u}_{i}$ instead.
+- Note that the coefficient (in class denoted $\alpha_{2}$) is significantly different from zero, as $t = -0.972/0.324 = -3 < -1.99$. Thus, the variance of the error term is indeed different for public and private colleges. 
+
+\begin{solution}
+Note that the procedure is as follows:
+
+- Perform LS on the original model, which regresses the log number of crimes ($y$) on the binary variable private ($x$).
+- Use the Breusch-Pagan test to get an estimate for $\sigma^{2}_{i} = \mbox{Var}(u_{i}|x_{i})$. We have these results at our disposal:
+$\widehat{\sigma}^{2}_{i,0} = 1.887$ for $x_{i} = 0$ and $\widehat{\sigma}^{2}_{i,1} = 1.887 - 0.972 = 0.915$ for $x_{i} = 1$.
+- Perform WLS by minimizing
+$$
+\sum_{i=1}^{n_{0}} \frac{1}{1.887} (Y_{i} - \beta_0 - \beta_1 X_{i})^{2} + \sum_{i=1}^{n_{1}} \frac{1}{0.915} (Y_{i} - \beta_0 - \beta_1 X_{i})^{2},  
+$$
+where $n_{0}$ and $n_{1}$ represents the number of observations involving $x_{i} = 0$ and $x_{i} = 1$, respectively. Since the private institutes have
+a lower variance, their observations get a higher weight.
+
+:::
