@@ -302,3 +302,77 @@ where $n_{0}$ and $n_{1}$ represents the number of observations involving $x_{i}
 a lower variance, their observations get a higher weight.
 
 :::
+
+## Exercise 6
+*(4.9 in ME, adapted).* Consider the model $y_i=\beta + u_i$, where the $u_i$ are independent and identically distributed as $N(0,\sigma^2)$.
+
+a. Show that the ML estimators for $\beta$ and $\sigma^2$ are given by $\hat\beta = \overline{y}$ and $\hat\sigma^2 = \sum_{i=1}^{n} (y_{i} - \overline{y})^{2}/n$.
+
+b. Compare $\hat\beta$ and $\hat\sigma^2$ to the LS estimators of $\beta$ and $\sigma^{2}$.
+
+c. Are $\hat{\beta}$ and $\hat{\sigma}^{2}$ unbiased? In case the estimator is biased, what can you say about the direction of the bias?
+
+d. What is the ML estimator of $\sigma$? And why?
+
+e. Show that $n\hat{\sigma}^{2}/\sigma^{2} \sim \chi^{2}(n-1)$.
+
+f. Under what condition can we write $n\hat{\sigma}^{2}/\sigma^{2} = \sum_{i=1}^{n-1} w_{i} \sim \chi^{2}(n-1)$? Use this result to write $\hat{\sigma}^{2} - \sigma^{2} = \sigma^{2}\left(\frac{n-1}{n}\overline{w}_{n-1} - 1 \right)$, where $\overline{w}_{n-1} = \frac{1}{n-1}\sum_{i=1}^{n-1} w_{i}$.
+
+g. Compare this result with Section 5.14 in the book. What is the asymptotic distribution of $\sqrt{n}(\hat{\sigma}^{2} - \sigma^{2})$?
+
+::: {.callout-caution title="Solution" collapse = true}
+
+a. We write the model in vector form as $y = \beta \imath + u$.
+Then,
+$$
+\begin{aligned}
+\log L(\beta,\sigma^{2})
+&= -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^{2}) - \frac{1}{2\sigma^{2}}(y-\beta\imath)'(y-\beta \imath)\\
+&= -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^{2}) - \frac{n\beta^2 - 2n\overline{y}\beta + y'y}{2\sigma^{2}}. \\
+\end{aligned}
+$$
+Both $\beta$ and $\sigma^2$ are scalars in this case. Differentiating gives
+$$
+\begin{aligned}
+\frac{\partial\log L}{\partial \beta} &= -\frac{2n\beta - 2n\overline{y}}{2\sigma^2}, \\
+\frac{\partial\log L}{\partial \sigma^2} &= - \frac{n}{2\sigma^2} + \frac{n\beta^2 - 2n\overline{y}\beta + y'y}{2\sigma^4}.
+\end{aligned}
+$$
+Setting the partial derivatives equal to zero gives $\hat\beta=\overline{y}$ and
+$$
+\hat\sigma^2
+= \hat\beta^2 - 2\overline{y}\hat\beta + y'y/n
+=\sum_{i=1}^{n} (y_i-\overline{y})^2/n,
+$$
+using the fact that $\sum_i(y_i-\bar{y})^2=\sum_i y_i^2-n\bar{y}^2$.
+
+b. The LS and ML estimators for $\beta$ are the same, but the ML estimator $\hat\sigma^2$ is not the same as the LS estimator for $\sigma^2$, which is $s^2=\sum_i (y_i-\bar{y})^2/(n-1)$. Thus, $\hat\sigma^2=(n-1)s^2/n$.
+
+c. Given that the LS estimator for $\beta$ is unbiased, the ML estimator for $\beta$ is also unbiased. The LS estimator $s^2$ for $\sigma^2$ is also unbiased, but $\hat\sigma^2=(n-1)s^2/n$ is biased with
+$$
+\text{bias}(\hat\sigma^2) = E(\hat\sigma^2-\sigma^2)= \frac{(n-1)\sigma^2}{n} - \sigma^2 = -\sigma^2/n.
+$$
+Hence, $\hat\sigma^2$ underestimates $\sigma^2$ in the sense that $E(\hat\sigma^2)<\sigma^2$. The bias disappears asymptotically.
+
+d. Maximum likelihood, unlike best unbiased estimation, does not impose unbiasedness. ML estimators are therefore, in general, biased. But ML estimators are invariant, which means that if $\hat{\theta}$ is the ML estimator of $\theta$,
+then $g(\hat{\theta})$ is the ML estimator of $g(\theta)$, provided $g(\hat{\theta})$ is defined. Hence, the fact that $\hat\sigma^2$ is the ML estimator of $\sigma^2$ implies that
+$\hat\sigma$ is the ML estimator of~$\sigma$.
+
+e. Note that $e'e = u'Mu$, where $M$ reduces to $A = I_{n} - \frac{1}{n}\imath\imath'$ since the model only has a constant term and no regressors. Since $\mbox{r}(A) = n-1$, we know that
+$$
+e'e/\sigma^{2} = u'Au/\sigma^{2} \sim \chi^{2}(n-1),
+$$
+where we used $u/\sigma \sim N(0, I_{n})$. Since $\hat{\sigma}^{2} = e'e/n$, we have $n\hat{\sigma}^{2}/\sigma^{2} \sim \chi^{2}(n-1)$.
+
+f. A $\chi^{2}(n-1)$ can be written as the sum of $n-1$ i.i.d. random variables $w_{1}, \ldots, w_{n-1}$, each of which follows a $\chi^{2}(1)$-distribution. Combining this result with (e), we obtain
+$$
+\begin{aligned}
+\hat{\sigma}^{2} - \sigma^{2} &= \sigma^{2} \frac{1}{n} \sum_{i=1}^{n-1}\overline{w}_{n-1} - \sigma^{2}. \\
+				 &= \sigma^{2} \left(\frac{n-1}{n}\frac{1}{n-1} \sum_{i=1}^{n-1}\overline{w}_{n-1} - 1  \right) \\
+				 &= \sigma^{2} \left(\frac{n-1}{n} \overline{w}_{n-1} - 1 \right).
+\end{aligned} 
+$$
+
+g. Since this result was derived for the estimator $s^{2} = e'e/(n-k)$, with the only condition that $k$ is a non-negative integer (to obtain the $\chi^{2}$-distribution), the result should still apply, i.e., $\sqrt{n}(\hat{\sigma}^{2} - \sigma^{2}) \xrightarrow{d} N(0, 2\sigma^{4})$. However, caution is required due to the factor $\frac{n-1}{n}$ appearing in the expression in (f). It is a good exercise to confirm that the asymptotic result indeed remains valid in this case.
+
+:::

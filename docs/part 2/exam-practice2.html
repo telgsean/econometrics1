@@ -698,6 +698,7 @@ window.Quarto = {
   <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3">Exercise 3</a></li>
   <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4">Exercise 4</a></li>
   <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5">Exercise 5</a></li>
+  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6">Exercise 6</a></li>
   </ul>
 </nav>
     </div>
@@ -900,7 +901,7 @@ y_{i} = \beta_{1} + \beta_{2} x_{i} + \beta_{3} x_{i}^{2} + u_{i}, \qquad (i=1,\
 <li><p>It is important to note that we assume that <span class="math inline">\(X\)</span> is nonrandom. Therefore, we have: <span class="math display">\[
 \begin{aligned}
 E(y) = E(X\beta + u) = X\beta + E(u) = X\beta, \\
-\var(y) = \var(X\beta + u) = \var(u) = \sigma^{2}I_{n}.
+\Var(y) = \Var(X\beta + u) = \Var(u) = \sigma^{2}I_{n}.
 \end{aligned}
 \]</span> Because of this, <span class="math inline">\(y\)</span> is simply seen as the sum of a constant <span class="math inline">\(X\beta\)</span> and random variable <span class="math inline">\(u\)</span>. When we add a constant to a normal distribution, the mean of this distribution increases by exactly the constant. Note that the situation is quite different for <span class="math inline">\(X\)</span> random, as we cannot pull it out of the expectation.</p></li>
 <li><p>We want to minimize the function <span class="math display">\[
@@ -912,7 +913,7 @@ E(y) = E(X\beta + u) = X\beta + E(u) = X\beta, \\
 \]</span> Setting the derivative equal to zero gives <span class="math inline">\(2\beta x'x = 2x'y\)</span>, yielding the solution <span class="math display">\[
 \hat{\beta} = (x'x)^{-1}x'y = \frac{\sum_{i=1}^{n} x_{i}y_{i}}{\sum_{i=1}^{n} x_{i}^{2}}.
 \]</span></p></li>
-<li><p>Note that <span class="math inline">\(\frac{(n-k)s^2}{\sigma^{2}} \sim \chi^{2}(n-k)\)</span>. Since <span class="math inline">\(E\left(\frac{(n-k)s^2}{\sigma^{2}} \right) = (n-k)\)</span> and <span class="math inline">\(\var\left( \frac{(n-k)s^2}{\sigma^{2}} \right) = 2(n-k)\)</span>, we get <span class="math inline">\(E(s^2) = \sigma^{2}\)</span> and <span class="math inline">\(\Var(s^{2}) = 2\sigma^{4}/(n-k)\)</span>. Thus, the estimator is unbiased, but since <span class="math inline">\(\Var(s^{2}) = 2\sigma^{4}/(n-k) &gt; 2\sigma^{4}/n\)</span>, <span class="math inline">\(s^2\)</span> does not attain the Cramér-Rao lower bound.</p></li>
+<li><p>Note that <span class="math inline">\(\frac{(n-k)s^2}{\sigma^{2}} \sim \chi^{2}(n-k)\)</span>. Since <span class="math inline">\(E\left(\frac{(n-k)s^2}{\sigma^{2}} \right) = (n-k)\)</span> and <span class="math inline">\(\Var\left( \frac{(n-k)s^2}{\sigma^{2}} \right) = 2(n-k)\)</span>, we get <span class="math inline">\(E(s^2) = \sigma^{2}\)</span> and <span class="math inline">\(\Var(s^{2}) = 2\sigma^{4}/(n-k)\)</span>. Thus, the estimator is unbiased, but since <span class="math inline">\(\Var(s^{2}) = 2\sigma^{4}/(n-k) &gt; 2\sigma^{4}/n\)</span>, <span class="math inline">\(s^2\)</span> does not attain the Cramér-Rao lower bound.</p></li>
 </ol>
 <p>Because <span class="math inline">\(\hat{\sigma}^{2} = \frac{n-k}{n}s^2\)</span>, we know that <span class="math inline">\(\hat{\sigma}^2\)</span> is biased and thus the Cramér-Rao lower bound is not applicable. However, we could still calculate the variance as <span class="math inline">\(\Var(\hat{\sigma}^{2}) = \Var\left(\frac{n}{n-k}s^2\right) = \left(\frac{n-k}{n}\right)^2 \times 2\sigma^{4}/(n-k) = \frac{2\sigma^{4}(n-k)}{n^2}\)</span>, which reveals that it is unequal to the provided lower bound.</p>
 </div>
@@ -964,7 +965,7 @@ y = \beta \imath + u,
 <ol start="3" type="a">
 <li><p>You perform a test for functional misspecification and find strange results. Explain why it does not really make sense to perform this test here.</p></li>
 <li><p>Next, you run the regression <span class="math display">\[
-\textit{fitted} $e^2_{i} = \underset{(0.459)}{1.887} - \underset{(0.324)}{0.972} \times \mbox{Private}_{i}
+\textit{fitted } e^2_{i} = \underset{(0.459)}{1.887} - \underset{(0.324)}{0.972} \times \mbox{Private}_{i}
 \]</span> to test for homoskedasticity.</p></li>
 </ol>
 <ul>
@@ -999,17 +1000,79 @@ y = \beta \imath + u,
 <li><p>We can answer the subquestions as follows:</p></li>
 </ol>
 <ul>
-<li>We are interested in the quantity <span class="math inline">\(\mbox{Var}(u_{i}|x_{i}) = E(u_{i}^{2} | x_{i}) - (E(u_{i}|x_{i}))^2\)</span>. By Assumption (2.3a), we know that <span class="math inline">\(E(u_{i}|x_{i}) = 0\)</span>, so we can focus on <span class="math inline">\(E(u_{i}^{2} | x_{i})\)</span>. Since a linear regression exactly represents a conditional mean, we get the desired result. Since <span class="math inline">\(u_{i}\)</span> is not observable, we use the residuals <span class="math inline">\(\hat{u}_{i}\)</span> instead.</li>
+<li>We are interested in the quantity <span class="math inline">\(\mbox{Var}(u_{i}|x_{i}) = E(u_{i}^{2} | x_{i}) - (E(u_{i}|x_{i}))^2\)</span>. By Assumption (2.3a), we know that <span class="math inline">\(E(u_{i}|x_{i}) = 0\)</span>, so we can focus on <span class="math inline">\(E(u_{i}^{2} | x_{i})\)</span>. Since a linear regression exactly represents a conditional mean, we get the desired result. Since <span class="math inline">\(u_{i}\)</span> is not observable, we use the residuals <span class="math inline">\(e_{i}\)</span> instead.</li>
 <li>Note that the coefficient (in class denoted <span class="math inline">\(\alpha_{2}\)</span>) is significantly different from zero, as <span class="math inline">\(t = -0.972/0.324 = -3 &lt; -1.99\)</span>. Thus, the variance of the error term is indeed different for public and private colleges.</li>
 </ul>
-<p>\begin{solution} Note that the procedure is as follows:</p>
+<p>Note that the procedure is as follows:</p>
 <ul>
 <li>Perform LS on the original model, which regresses the log number of crimes (<span class="math inline">\(y\)</span>) on the binary variable private (<span class="math inline">\(x\)</span>).</li>
 <li>Use the Breusch-Pagan test to get an estimate for <span class="math inline">\(\sigma^{2}_{i} = \mbox{Var}(u_{i}|x_{i})\)</span>. We have these results at our disposal: <span class="math inline">\(\widehat{\sigma}^{2}_{i,0} = 1.887\)</span> for <span class="math inline">\(x_{i} = 0\)</span> and <span class="math inline">\(\widehat{\sigma}^{2}_{i,1} = 1.887 - 0.972 = 0.915\)</span> for <span class="math inline">\(x_{i} = 1\)</span>.</li>
 <li>Perform WLS by minimizing <span class="math display">\[
-\sum_{i=1}^{n_{0}} \frac{1}{1.887} (Y_{i} - \beta_0 - \beta_1 X_{i})^{2} + \sum_{i=1}^{n_{1}} \frac{1}{0.915} (Y_{i} - \beta_0 - \beta_1 X_{i})^{2},  
+\sum_{i=1}^{n_{0}} \frac{1}{1.887} (y_{i} - \beta_1 - \beta_2 x_{i})^{2} + \sum_{i=1}^{n_{1}} \frac{1}{0.915} (y_{i} - \beta_1 - \beta_2 x_{i})^{2},  
 \]</span> where <span class="math inline">\(n_{0}\)</span> and <span class="math inline">\(n_{1}\)</span> represents the number of observations involving <span class="math inline">\(x_{i} = 0\)</span> and <span class="math inline">\(x_{i} = 1\)</span>, respectively. Since the private institutes have a lower variance, their observations get a higher weight.</li>
 </ul>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-6" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-6">Exercise 6</h2>
+<p><em>(4.9 in ME, adapted).</em> Consider the model <span class="math inline">\(y_i=\beta + u_i\)</span>, where the <span class="math inline">\(u_i\)</span> are independent and identically distributed as <span class="math inline">\(N(0,\sigma^2)\)</span>.</p>
+<ol type="a">
+<li><p>Show that the ML estimators for <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma^2\)</span> are given by <span class="math inline">\(\hat\beta = \overline{y}\)</span> and <span class="math inline">\(\hat\sigma^2 = \sum_{i=1}^{n} (y_{i} - \overline{y})^{2}/n\)</span>.</p></li>
+<li><p>Compare <span class="math inline">\(\hat\beta\)</span> and <span class="math inline">\(\hat\sigma^2\)</span> to the LS estimators of <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma^{2}\)</span>.</p></li>
+<li><p>Are <span class="math inline">\(\hat{\beta}\)</span> and <span class="math inline">\(\hat{\sigma}^{2}\)</span> unbiased? In case the estimator is biased, what can you say about the direction of the bias?</p></li>
+<li><p>What is the ML estimator of <span class="math inline">\(\sigma\)</span>? And why?</p></li>
+<li><p>Show that <span class="math inline">\(n\hat{\sigma}^{2}/\sigma^{2} \sim \chi^{2}(n-1)\)</span>.</p></li>
+<li><p>Under what condition can we write <span class="math inline">\(n\hat{\sigma}^{2}/\sigma^{2} = \sum_{i=1}^{n-1} w_{i} \sim \chi^{2}(n-1)\)</span>? Use this result to write <span class="math inline">\(\hat{\sigma}^{2} - \sigma^{2} = \sigma^{2}\left(\frac{n-1}{n}\overline{w}_{n-1} - 1 \right)\)</span>, where <span class="math inline">\(\overline{w}_{n-1} = \frac{1}{n-1}\sum_{i=1}^{n-1} w_{i}\)</span>.</p></li>
+<li><p>Compare this result with Section 5.14 in the book. What is the asymptotic distribution of <span class="math inline">\(\sqrt{n}(\hat{\sigma}^{2} - \sigma^{2})\)</span>?</p></li>
+</ol>
+<div class="callout callout-style-default callout-caution callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>We write the model in vector form as <span class="math inline">\(y = \beta \imath + u\)</span>. Then, <span class="math display">\[
+\begin{aligned}
+\log L(\beta,\sigma^{2})
+&amp;= -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^{2}) - \frac{1}{2\sigma^{2}}(y-\beta\imath)'(y-\beta \imath)\\
+&amp;= -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^{2}) - \frac{n\beta^2 - 2n\overline{y}\beta + y'y}{2\sigma^{2}}. \\
+\end{aligned}
+\]</span> Both <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma^2\)</span> are scalars in this case. Differentiating gives <span class="math display">\[
+\begin{aligned}
+\frac{\partial\log L}{\partial \beta} &amp;= -\frac{2n\beta - 2n\overline{y}}{2\sigma^2}, \\
+\frac{\partial\log L}{\partial \sigma^2} &amp;= - \frac{n}{2\sigma^2} + \frac{n\beta^2 - 2n\overline{y}\beta + y'y}{2\sigma^4}.
+\end{aligned}
+\]</span> Setting the partial derivatives equal to zero gives <span class="math inline">\(\hat\beta=\overline{y}\)</span> and <span class="math display">\[
+\hat\sigma^2
+= \hat\beta^2 - 2\overline{y}\hat\beta + y'y/n
+=\sum_{i=1}^{n} (y_i-\overline{y})^2/n,
+\]</span> using the fact that <span class="math inline">\(\sum_i(y_i-\bar{y})^2=\sum_i y_i^2-n\bar{y}^2\)</span>.</p></li>
+<li><p>The LS and ML estimators for <span class="math inline">\(\beta\)</span> are the same, but the ML estimator <span class="math inline">\(\hat\sigma^2\)</span> is not the same as the LS estimator for <span class="math inline">\(\sigma^2\)</span>, which is <span class="math inline">\(s^2=\sum_i (y_i-\bar{y})^2/(n-1)\)</span>. Thus, <span class="math inline">\(\hat\sigma^2=(n-1)s^2/n\)</span>.</p></li>
+<li><p>Given that the LS estimator for <span class="math inline">\(\beta\)</span> is unbiased, the ML estimator for <span class="math inline">\(\beta\)</span> is also unbiased. The LS estimator <span class="math inline">\(s^2\)</span> for <span class="math inline">\(\sigma^2\)</span> is also unbiased, but <span class="math inline">\(\hat\sigma^2=(n-1)s^2/n\)</span> is biased with <span class="math display">\[
+\text{bias}(\hat\sigma^2) = E(\hat\sigma^2-\sigma^2)= \frac{(n-1)\sigma^2}{n} - \sigma^2 = -\sigma^2/n.
+\]</span> Hence, <span class="math inline">\(\hat\sigma^2\)</span> underestimates <span class="math inline">\(\sigma^2\)</span> in the sense that <span class="math inline">\(E(\hat\sigma^2)&lt;\sigma^2\)</span>. The bias disappears asymptotically.</p></li>
+<li><p>Maximum likelihood, unlike best unbiased estimation, does not impose unbiasedness. ML estimators are therefore, in general, biased. But ML estimators are invariant, which means that if <span class="math inline">\(\hat{\theta}\)</span> is the ML estimator of <span class="math inline">\(\theta\)</span>, then <span class="math inline">\(g(\hat{\theta})\)</span> is the ML estimator of <span class="math inline">\(g(\theta)\)</span>, provided <span class="math inline">\(g(\hat{\theta})\)</span> is defined. Hence, the fact that <span class="math inline">\(\hat\sigma^2\)</span> is the ML estimator of <span class="math inline">\(\sigma^2\)</span> implies that <span class="math inline">\(\hat\sigma\)</span> is the ML estimator of~<span class="math inline">\(\sigma\)</span>.</p></li>
+<li><p>Note that <span class="math inline">\(e'e = u'Mu\)</span>, where <span class="math inline">\(M\)</span> reduces to <span class="math inline">\(A = I_{n} - \frac{1}{n}\imath\imath'\)</span> since the model only has a constant term and no regressors. Since <span class="math inline">\(\mbox{r}(A) = n-1\)</span>, we know that <span class="math display">\[
+e'e/\sigma^{2} = u'Au/\sigma^{2} \sim \chi^{2}(n-1),
+\]</span> where we used <span class="math inline">\(u/\sigma \sim N(0, I_{n})\)</span>. Since <span class="math inline">\(\hat{\sigma}^{2} = e'e/n\)</span>, we have <span class="math inline">\(n\hat{\sigma}^{2}/\sigma^{2} \sim \chi^{2}(n-1)\)</span>.</p></li>
+<li><p>A <span class="math inline">\(\chi^{2}(n-1)\)</span> can be written as the sum of <span class="math inline">\(n-1\)</span> i.i.d. random variables <span class="math inline">\(w_{1}, \ldots, w_{n-1}\)</span>, each of which follows a <span class="math inline">\(\chi^{2}(1)\)</span>-distribution. Combining this result with (e), we obtain <span class="math display">\[
+\begin{aligned}
+\hat{\sigma}^{2} - \sigma^{2} &amp;= \sigma^{2} \frac{1}{n} \sum_{i=1}^{n-1}\overline{w}_{n-1} - \sigma^{2}. \\
+              &amp;= \sigma^{2} \left(\frac{n-1}{n}\frac{1}{n-1} \sum_{i=1}^{n-1}\overline{w}_{n-1} - 1  \right) \\
+              &amp;= \sigma^{2} \left(\frac{n-1}{n} \overline{w}_{n-1} - 1 \right).
+\end{aligned}
+\]</span></p></li>
+<li><p>Since this result was derived for the estimator <span class="math inline">\(s^{2} = e'e/(n-k)\)</span>, with the only condition that <span class="math inline">\(k\)</span> is a non-negative integer (to obtain the <span class="math inline">\(\chi^{2}\)</span>-distribution), the result should still apply, i.e., <span class="math inline">\(\sqrt{n}(\hat{\sigma}^{2} - \sigma^{2}) \xrightarrow{d} N(0, 2\sigma^{4})\)</span>. However, caution is required due to the factor <span class="math inline">\(\frac{n-1}{n}\)</span> appearing in the expression in (f). It is a good exercise to confirm that the asymptotic result indeed remains valid in this case.</p></li>
+</ol>
 </div>
 </div>
 </div>
